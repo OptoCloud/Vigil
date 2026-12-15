@@ -169,6 +169,7 @@ mod listener {
                 .layer(ConcurrencyLimitLayer::new(config.max_clients)),
         );
 
+        let max_clients = config.max_clients;
         let runtime = tokio::runtime::Builder::new_multi_thread().worker_threads(API_WORKER_THREADS).enable_all().build()?;
 
         std::thread::Builder::new().name("api".to_owned()).spawn(move || {
@@ -181,6 +182,8 @@ mod listener {
                     }
                 };
 
+                // Every stream and every request being answered, each on its own connection.
+                let listener = crate::connections::Capped::new(listener, max_clients * crate::connections::CONNECTIONS_PER_CLIENT);
                 let served = axum::serve(listener, app)
                     .with_graceful_shutdown(async move {
                         while !shutdown.load(Ordering::Relaxed) {

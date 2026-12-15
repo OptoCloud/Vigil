@@ -4,6 +4,13 @@ What changed for someone running vigil: settings, routes, alerts, and anything a
 to do. The reasons are in `docs/DECISIONS.md` and the commits. Releases are tags
 (`vMAJOR.MINOR.PATCH`, ADR-022); each one's full list is on its GitHub release.
 
+## Unreleased
+
+### Fixed
+
+- vigild caps the connections its socket holds open at twice `api.max_clients`, so a local
+  process can no longer open them until the daemon runs out of file descriptors.
+
 ## v1.3.1 (2026-11-24)
 
 ### Fixed

@@ -204,7 +204,9 @@ and `CloudflareRangesTests` pin the four above.
 ### 4.2 Every concurrent resource is capped
 
 vigild caps consumers with `api.max_clients` (16), counted per open event stream: a limit on
-requests does not do it, because a streaming request is over once its headers are sent.
+requests does not do it, because a streaming request is over once its headers are sent. Its
+socket holds at most twice that many connections (`connections.rs`), since axum counts none and
+closes none that send no request; one past the cap is closed as it is accepted.
 vigil-core caps browser streams at `LiveHub.MaxSubscribers` (256), eight of them per client,
 and drops a stream that falls 256 messages behind rather than buffering for it. Past a cap,
 reject with `503` rather than queueing.
@@ -226,7 +228,8 @@ defence against a flood from many addresses, which is the front proxy's job (§2
 *Enforcer:* `LiveHubTests`, `ApiTests.LiveRefusesPastTheCap`, `ApiTests.LiveRefusesOneClientPastItsShare`,
 `ApiTests.AClientInALoopIsToldToSlowDownAndStillGetsTheSecurityHeaders`,
 `ApiTests.EveryRouteThatQueriesTheDatabaseIsUnderTheAdmissionLimit`, and vigild's
-`events_refuses_past_max_clients_and_frees_the_slot_when_a_stream_ends`.
+`events_refuses_past_max_clients_and_frees_the_slot_when_a_stream_ends` and
+`a_connection_past_the_cap_is_closed_and_its_slot_comes_back_when_one_ends`.
 
 ### 4.3 Parsing never trusts shape
 

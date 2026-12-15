@@ -13,6 +13,8 @@
 mod cli;
 mod conditions;
 mod config;
+#[cfg(unix)]
+mod connections;
 mod control;
 mod curve;
 mod disks;
