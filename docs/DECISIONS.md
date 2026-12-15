@@ -493,6 +493,10 @@ warnings and worse, with the all-clear for each, as ntfy does. The token is a se
 
 *Consequence:* the channel can be built, tested and watched (`dev/mock-sms.mjs`) before the
 gateway exists, and is simply not configured until it does.
+*Amended 2026-12-15:* plain HTTP is accepted only to a loopback or private-network address,
+written as an address; anywhere else the URL must be `https`. The token goes with every text,
+and HTTP to a name, or to a public address, could carry it across a network nobody here
+controls. `HEARTBEAT_URL` is held to the same rule, being a secret itself (SECURITY.md §7).
 *Rejected:* vigil-core sending through the modem with `mmcli`. It would put hardware control
 in vigil-core and the modem in its guest. *Rejected:* phone numbers in vigil's config. One
 list, in the gateway, is one place to change and one place they can leak from.

@@ -24,7 +24,7 @@ Every rule names an **Enforcer**.
              │  vigil-core ──TCP──> upsd (anonymous reads)    │
              │     ├──> Postgres: owner role writes,          │
              │     │    SELECT-only role reads                │
-             │     ├──> SMS gateway (HTTP), mail server (SMTP)│
+             │     ├──> SMS gateway (HTTP on the LAN), SMTP   │
              │     ├──> Cloudflare's IP lists (HTTPS, out)    │
              │     └── :3000, plain HTTP, NO AUTH, GET only ──┼──> TLS proxy ──> internet
              └────────────────────────────────────────────────┘
@@ -157,7 +157,12 @@ vigil-core and the dashboard are one process, so this boundary is no longer betw
 one address space holds both credentials. What remains worth having is that the read path (the
 history and event log queries the browser drives) uses a role that cannot write, so a bug in a
 query cannot write, drop or truncate anything. `DATABASE_URL` is the schema owner;
-`DATABASE_URL_READONLY` is a role granted `SELECT` only:
+`DATABASE_URL_READONLY` is a role granted `SELECT` only. Neither URL asks for TLS by default:
+Npgsql then uses it if the server offers it, without checking the server's certificate, and
+falls back to plaintext if it does not. That is a deployment's choice, kept because the
+database is on the LAN and the host's own; where that network is not trusted, `?sslmode=verify-full`
+on both URLs makes the connection fail rather than talk to a server that cannot prove who it is.
+The grant for the read role:
 
 ```sql
 create role vigil_web login password '…';
@@ -302,6 +307,9 @@ with no `sql-literal-ok:` reason, and checks the statement timeout is set.
   `EmailClient` repeats its status code and never its words.
 - `HEARTBEAT_URL` is its check's only secret (whoever has it can keep a dead host looking
   alive), so it is treated like a channel's address; `HeartbeatTests` checks the log.
+- `SMS_URL` and `HEARTBEAT_URL` are `https`, or plain `http` only to a loopback or
+  private-network address written as one (ADR-027), so neither the token nor the heartbeat URL
+  crosses a network nobody here controls in the clear. `VigilOptionsValidator` refuses the rest.
 - `SMTP_PASSWORD` is sent only after STARTTLS: the validator refuses a password with
   `SMTP_STARTTLS=false`.
 - upsd publishes each driver's configuration as `driver.parameter.*`, credentials included

@@ -656,9 +656,9 @@ before it starts, with every problem listed:
 | `HOST_SHUTDOWN_SECONDS` | | how long the host takes to shut down, guests included; unset shows no shutdown margin |
 | `UPS_BATTERY_TEMPERATURE_WARN` | `40` | °C at which the UPS battery is too hot |
 | `TEMPERATURE_LIMITS` | `cpu:85/95,boardAmbient:50/60,drive:50/60,gpu:85/95,memory:70/85,hba:75/85` | °C at which each kind of sensor is a warning and a critical, as `category:warn/critical`; a category not named keeps its default |
-| `HEARTBEAT_URL` | | a URL fetched every `HEARTBEAT_INTERVAL_SECONDS` while the runtime's loop is turning, for a service that alerts when the requests stop. Never logged |
+| `HEARTBEAT_URL` | | a URL fetched every `HEARTBEAT_INTERVAL_SECONDS` while the runtime's loop is turning, for a service that alerts when the requests stop. `https`, or `http` to a loopback or private-network address. Never logged |
 | `HEARTBEAT_INTERVAL_SECONDS` | `60` | |
-| `SMS_URL` | | the SMS gateway's endpoint; set with `SMS_TOKEN`, or neither. Never logged |
+| `SMS_URL` | | the SMS gateway's endpoint; set with `SMS_TOKEN`, or neither. `https`, or `http` to a loopback or private-network address. Never logged |
 | `SMS_TOKEN` | | the gateway's bearer token, a secret like `DATABASE_URL` |
 | `SMTP_HOST` | | the mail server alerts are handed to; set with `EMAIL_FROM` and `EMAIL_TO`, or none of them. Never logged |
 | `SMTP_PORT` | `587` | |

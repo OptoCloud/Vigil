@@ -81,9 +81,9 @@ public sealed class VigilOptionsValidator : IValidateOptions<VigilOptions>
             problems.Add("SMS_URL and SMS_TOKEN go together: set both to send texts, or neither.");
         }
 
-        if (hasSmsUrl && (!Uri.TryCreate(options.SmsUrl, UriKind.Absolute, out var smsUri) || smsUri.Scheme is not ("https" or "http")))
+        if (hasSmsUrl && (!Uri.TryCreate(options.SmsUrl, UriKind.Absolute, out var smsUri) || !MaySendSecretTo(smsUri)))
         {
-            problems.Add("SMS_URL must be an absolute http(s) URL.");
+            problems.Add($"SMS_URL {SecretUrlRule}, as the token goes with every text.");
         }
 
         problems.AddRange(EmailProblems(options));
@@ -104,10 +104,10 @@ public sealed class VigilOptionsValidator : IValidateOptions<VigilOptions>
         }
 
         if (options.HeartbeatUrl is { Length: > 0 } heartbeat
-            && (!Uri.TryCreate(heartbeat, UriKind.Absolute, out var heartbeatUri) || heartbeatUri.Scheme is not ("https" or "http")))
+            && (!Uri.TryCreate(heartbeat, UriKind.Absolute, out var heartbeatUri) || !MaySendSecretTo(heartbeatUri)))
         {
             // The URL itself is not repeated: it is the check's only secret.
-            problems.Add("HEARTBEAT_URL must be an absolute http(s) URL.");
+            problems.Add($"HEARTBEAT_URL {SecretUrlRule}, as whoever reads it can keep a dead host looking alive.");
         }
 
         // Faster than this is a load test of someone else's service; slower, and a dead host goes unnoticed for a day.
@@ -148,6 +148,38 @@ public sealed class VigilOptionsValidator : IValidateOptions<VigilOptions>
     /// The email channel is all of SMTP_HOST, EMAIL_FROM and EMAIL_TO, or none of them. No value
     /// is repeated in a problem: an address is private and the password is a secret.
     /// </summary>
+    private const string SecretUrlRule =
+        "must be an absolute https URL, or http to a loopback or private-network address (10/8, 172.16/12, 192.168/16, "
+        + "169.254/16, fc00::/7, fe80::/10) written as an address: plain HTTP is readable on every network it crosses";
+
+    /// <summary>
+    /// Whether a URL that is itself a secret, or that a secret is sent to, may be used: over
+    /// HTTPS anywhere, over plain HTTP only where it cannot reach the internet. A gateway beside
+    /// the host is the case HTTP is kept for (ADR-027). A name is not enough for that, since it
+    /// could resolve anywhere; <c>localhost</c> is the exception, as <see cref="Uri.IsLoopback"/> has it.
+    /// </summary>
+    internal static bool MaySendSecretTo(Uri uri) =>
+        uri.Scheme == Uri.UriSchemeHttps
+        || (uri.Scheme == Uri.UriSchemeHttp
+            && (uri.IsLoopback || (IPAddress.TryParse(uri.DnsSafeHost, out var address) && IsPrivateNetwork(address))));
+
+    /// <summary>RFC 1918 and link-local for IPv4; unique-local and link-local for IPv6.</summary>
+    private static bool IsPrivateNetwork(IPAddress address)
+    {
+        if (address.IsIPv4MappedToIPv6)
+        {
+            address = address.MapToIPv4();
+        }
+
+        if (address.AddressFamily == AddressFamily.InterNetworkV6)
+        {
+            return address.IsIPv6UniqueLocal || address.IsIPv6LinkLocal;
+        }
+
+        var bytes = address.GetAddressBytes();
+        return bytes[0] == 10 || (bytes[0] == 172 && (bytes[1] & 0xF0) == 16) || (bytes[0] == 192 && bytes[1] == 168) || (bytes[0] == 169 && bytes[1] == 254);
+    }
+
     private static IEnumerable<string> EmailProblems(VigilOptions options)
     {
         var (hasHost, hasFrom, hasTo) = (options.SmtpHost is { Length: > 0 }, options.EmailFrom is { Length: > 0 }, options.EmailTo is { Length: > 0 });

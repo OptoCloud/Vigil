@@ -35,6 +35,7 @@ public sealed class VigilOptionsValidatorTests
     [Theory]
     [InlineData("heartbeat.example/private-check", 60)]
     [InlineData("ftp://heartbeat.example/private-check", 60)]
+    [InlineData("http://heartbeat.example/private-check", 60)]
     [InlineData("https://heartbeat.example/private-check", 5)]
     [InlineData("https://heartbeat.example/private-check", double.NaN)]
     public void ABadHeartbeatIsRefusedWithoutRepeatingItsUrl(string url, double interval)
@@ -44,6 +45,12 @@ public sealed class VigilOptionsValidatorTests
         Assert.Contains("HEARTBEAT_", problem, StringComparison.Ordinal);
         Assert.DoesNotContain("private-check", problem, StringComparison.Ordinal);
     }
+
+    [Theory]
+    [InlineData("https://heartbeat.example/private-check")]
+    [InlineData("http://192.168.1.5:8000/ping/private-check")]
+    public void AHeartbeatOverHttpsOrToThePrivateNetworkPasses(string url) =>
+        Assert.Empty(Problems(new VigilOptions { HeartbeatUrl = url }));
 
     [Fact]
     public void ABadTemperatureLimitIsRefused()
@@ -116,7 +123,7 @@ public sealed class VigilOptionsValidatorTests
     }
 
     [Theory]
-    [InlineData("http://192.0.2.2/private-path", null)]
+    [InlineData("https://192.0.2.2/private-path", null)]
     [InlineData(null, "s3cret-token")]
     public void HalfAnSmsChannelIsRefusedWithoutRepeatingEitherHalf(string? url, string? token)
     {
@@ -130,7 +137,12 @@ public sealed class VigilOptionsValidatorTests
     [Theory]
     [InlineData("192.0.2.2/private-path")]
     [InlineData("ftp://192.0.2.2/private-path")]
-    public void AnSmsUrlThatIsNotHttpIsRefusedWithoutRepeatingIt(string url)
+    // Plain HTTP to somewhere that could be the internet: the token would be readable on the way.
+    [InlineData("http://192.0.2.2/private-path")]
+    [InlineData("http://sms.lan/private-path")]
+    [InlineData("http://172.32.0.1/private-path")]
+    [InlineData("http://[2001:db8::1]/private-path")]
+    public void AnSmsUrlThatCouldCarryTheTokenInTheClearIsRefusedWithoutRepeatingIt(string url)
     {
         var problem = Assert.Single(Problems(new VigilOptions { SmsUrl = url, SmsToken = "s3cret-token" }));
 
@@ -139,9 +151,19 @@ public sealed class VigilOptionsValidatorTests
         Assert.DoesNotContain("s3cret", problem, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void AWholeSmsChannelPasses() =>
-        Assert.Empty(Problems(new VigilOptions { SmsUrl = "https://sms.lan/send", SmsToken = "s3cret-token" }));
+    [Theory]
+    [InlineData("https://sms.lan/send")]
+    [InlineData("https://192.0.2.2/send")]
+    // A gateway beside the host, which plain HTTP never leaves the LAN to reach.
+    [InlineData("http://10.1.2.3:8080/send")]
+    [InlineData("http://172.16.0.9/send")]
+    [InlineData("http://192.168.1.20/send")]
+    [InlineData("http://169.254.0.2/send")]
+    [InlineData("http://[fd12:3456::7]/send")]
+    [InlineData("http://127.0.0.1:5179/send")]
+    [InlineData("http://localhost:5179/send")]
+    public void AWholeSmsChannelPasses(string url) =>
+        Assert.Empty(Problems(new VigilOptions { SmsUrl = url, SmsToken = "s3cret-token" }));
 
     [Theory]
     [InlineData(0)]

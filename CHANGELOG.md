@@ -8,6 +8,9 @@ to do. The reasons are in `docs/DECISIONS.md` and the commits. Releases are tags
 
 ### To do when upgrading
 
+- **`SMS_URL` and `HEARTBEAT_URL` must be `https`**, or `http` to a loopback or private-network
+  address written as an address (`http://192.168.1.20/send`). Plain HTTP to anything else is
+  refused at startup: the SMS token and the heartbeat URL would be readable on the way.
 - A disk vigild names by a `t10.` wwid (a SATA disk with no WWN) is now `t10.[REDACTED]` and the
   last four characters of its serial, in its sensor, its drive page and its I/O series. Its
   history shows under the new name, older samples included.
