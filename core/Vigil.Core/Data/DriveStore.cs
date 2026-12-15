@@ -29,7 +29,8 @@ public sealed class DriveStore(VigilDataSources databases)
         {
             drives.Add(new DriveState
             {
-                Wwn = reader.GetString(0),
+                // A t10 name, as rows written before it was masked hold it, carries the serial.
+                Wwn = SerialNumbers.MaskText(reader.GetString(0)),
                 Port = reader.IsDBNull(1) ? null : reader.GetString(1),
                 Passed = reader.IsDBNull(2) ? null : reader.GetBoolean(2),
                 ReallocatedSectorCount = Count(reader, 3),

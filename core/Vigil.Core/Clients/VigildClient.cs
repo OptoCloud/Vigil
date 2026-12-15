@@ -33,6 +33,9 @@ public sealed class VigildClient(IOptions<VigilOptions> options, ILogger<VigildC
 
     private readonly VigilOptions _options = options.Value;
 
+    /// <summary>Serials SMART has reported, across reconnects, so a sleeping disk's vdev is masked as it was awake.</summary>
+    private readonly HashSet<string> _serialsSeen = new(StringComparer.Ordinal);
+
     /// <summary>
     /// Streams from vigild until cancelled, reconnecting forever. Backoff doubles to
     /// <see cref="MaximumRetry"/> and resets once a connection has actually been established, so
@@ -180,7 +183,7 @@ public sealed class VigildClient(IOptions<VigilOptions> options, ILogger<VigildC
 
             if (snapshot is not null)
             {
-                yield return new DaemonEvent.Received(SerialNumbers.Mask(snapshot));
+                yield return new DaemonEvent.Received(SerialNumbers.Mask(snapshot, _serialsSeen));
             }
         }
     }

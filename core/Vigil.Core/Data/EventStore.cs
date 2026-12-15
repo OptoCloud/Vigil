@@ -61,8 +61,9 @@ public sealed class EventStore(VigilDataSources databases)
                 Id = reader.GetInt64(0),
                 Ts = Rfc3339.From(DateTimeOffset.FromUnixTimeMilliseconds(reader.GetInt64(1))),
                 Severity = ParseSeverity(reader.GetString(2)),
-                Kind = reader.GetString(3),
-                Message = reader.GetString(4),
+                // Events recorded before vdev and drive names were masked quote them whole.
+                Kind = SerialNumbers.MaskText(reader.GetString(3)),
+                Message = SerialNumbers.MaskText(reader.GetString(4)),
             });
         }
 

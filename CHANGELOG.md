@@ -6,8 +6,17 @@ to do. The reasons are in `docs/DECISIONS.md` and the commits. Releases are tags
 
 ## Unreleased
 
+### To do when upgrading
+
+- A disk vigild names by a `t10.` wwid (a SATA disk with no WWN) is now `t10.[REDACTED]` and the
+  last four characters of its serial, in its sensor, its drive page and its I/O series. Its
+  history shows under the new name, older samples included.
+
 ### Fixed
 
+- A vdev's by-id name no longer shows the start of a serial that has a space in it.
+- Events recorded before vdev and drive names were masked are masked when they are read.
+- A disk's `t10.` name no longer publishes its serial.
 - vigild caps the connections its socket holds open at twice `api.max_clients`, so a local
   process can no longer open them until the daemon runs out of file descriptors.
 

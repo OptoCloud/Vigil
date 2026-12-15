@@ -313,7 +313,13 @@ with no `sql-literal-ok:` reason, and checks the statement timeout is set.
   and where it is read from the database (`SerialNumbers`), so the live stream, the event log
   and a notification cannot carry a whole one: a full serial with a model is what a warranty
   claim is filed with. The same serial is inside the name and path of every vdev on an
-  `ata-MODEL_SERIAL` by-id link, and is cut there too. A UPS's serial, MAC address, contact,
+  `ata-MODEL_SERIAL` by-id link, and is cut there too: everything after the name's first
+  underscore unless SMART has reported the serial, since udev writes a space in a serial as an
+  underscore and the model's last words cannot be told from its first. A disk with no WWN is
+  named by a `t10.` wwid that spells its serial out, and that name is cut the same way wherever
+  it is used: sensor ids and labels, drive names, I/O series. Rows older releases wrote are
+  read back through the same masks: a drive's name, a series id, an event's kind and message.
+  A UPS's serial, MAC address, contact,
   location and its driver's device address are redacted whole, with the credentials.
   `SerialNumbersTests` and `NutProtocolTests` pin both.
 - Whatever is withheld reads `[REDACTED]` (`Redaction.Marker`), in place of the value or in

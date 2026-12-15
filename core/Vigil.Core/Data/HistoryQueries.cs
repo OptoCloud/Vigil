@@ -73,7 +73,7 @@ public sealed class HistoryQueries(VigilDataSources databases)
                     return;
                 }
 
-                Append(temperatures, reader.GetString(0), Millis(reader, 1), Round(reader.GetDouble(2), 2));
+                Append(temperatures, SeriesId(reader), Millis(reader, 1), Round(reader.GetDouble(2), 2));
             },
             cancellationToken);
 
@@ -201,7 +201,7 @@ public sealed class HistoryQueries(VigilDataSources databases)
 
         await ReadAsync(QueryFor("history_traffic", source, "traffic"), window, null, reader =>
         {
-            var (id, at) = (reader.GetString(0), Millis(reader, 1));
+            var (id, at) = (SeriesId(reader), Millis(reader, 1));
             AppendIfPresent(history.TrafficIn, id, reader, 2, at, 0);
             AppendIfPresent(history.TrafficOut, id, reader, 3, at, 0);
             AppendIfPresent(history.Busy, id, reader, 4, at, 1);
@@ -214,6 +214,12 @@ public sealed class HistoryQueries(VigilDataSources databases)
     }
 
     private static Dictionary<string, IReadOnlyList<double[]>> Series() => new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// A drive's series is named for its disk, and samples recorded before a <c>t10.</c> name
+    /// was masked hold it whole. Masked as read, they join the series recorded since.
+    /// </summary>
+    private static string SeriesId(NpgsqlDataReader reader) => SerialNumbers.MaskText(reader.GetString(0));
 
     /// <summary>
     /// The query for a series at a level, with the rollup's table name substituted in.
