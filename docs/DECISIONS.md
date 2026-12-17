@@ -341,7 +341,7 @@ built from the tagged tree, attested with GitHub's build provenance and publishe
 release. A separate job sends the repository, tag ref and commit to `DEPLOY_REPOSITORY`
 using `repository_dispatch`. The destination verifies both attestations before pinning.
 
-- Scope `HOSTS_DISPATCH_TOKEN` to the deployment repository. Its Contents write
+- Scope `DEPLOY_DISPATCH_TOKEN` to the deployment repository. Its Contents write
   permission also permits repository writes. Keep it out of build steps.
 - The deployment's credentials should reach the host only as a user whose login shell runs one
   command, which installs only what the deployment repository pins at a commit, after
