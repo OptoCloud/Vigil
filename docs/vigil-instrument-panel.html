@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil · Instrument panel studies</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#0c1115;--panel:#131b21;--edge:#2a3943;--lift:#1c2932;--ink:#eff5f7;--sub:#95aab6;--a:#73ddf2;--b:#b9a5ff;--c:#91b6ff;--d:#f0a6dd;--good:#7fe2aa;--warn:#ffd277;--bad:#ff868e;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+body:has(#light:checked){--bg:#f1f5f7;--panel:white;--edge:#d4dfe5;--lift:#e5eef3;--ink:#11212b;--sub:#536875;--a:#006a80;--b:#6242b2;--c:#2857a8;--d:#963b82;--good:#14663c;--warn:#825300;--bad:#aa2038}
+main{max-width:1220px;margin:auto;padding:24px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:12px 0 22px}nav{justify-content:flex-start;gap:20px;border-bottom:1px solid var(--edge)}
+a{color:var(--sub);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+a:hover,a.active{color:var(--a);border-color:currentColor}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-1px}h2{font-size:26px;letter-spacing:-.7px}h3{font-size:16px;font-weight:600;margin-bottom:12px}
+p,small,footer,nav{color:var(--sub)}small,footer{font-size:12px}
+label{cursor:pointer;padding:10px}input{accent-color:var(--a)}
+section{padding:32px 0 46px;border-bottom:1px solid var(--edge)}
+section>small{display:block;margin-bottom:14px;letter-spacing:2px}
+article,aside{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:18px;min-width:0}
+aside{border-left:3px solid currentColor;margin-top:14px;padding:12px 16px}
+.grid,.hero,.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.hero{grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:28px}
+.strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip>div{border-left:2px solid var(--edge);padding-left:16px}
+strong,code,big,.mono{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:500}
+strong{font-size:19px}big{font-size:32px;display:block;letter-spacing:-1px}
+.line{border-top:1px solid var(--edge);padding:10px 0}.line:last-child{padding-bottom:0}
+.track{height:6px;border-radius:3px;background:var(--lift);margin:10px 0;overflow:hidden}.track i{display:block;background:var(--a);height:100%}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.accent{color:var(--a)}
+svg{display:block;width:100%;height:170px;margin:12px 0}.hero svg{height:206px}
+.scroll{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:12px 16px 12px 0;border-bottom:1px solid var(--edge)}th{color:var(--sub);font-size:12px;font-weight:500}
+td{font:14px ui-monospace,Consolas,monospace}tr:last-child td{border:0}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.slots div{background:var(--lift);padding:12px;border-radius:5px}
+section>article{margin-top:16px}footer{margin-top:10px}
+@media(max-width:760px){main{padding:16px}.grid,.hero{grid-template-columns:1fr}.strip{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}nav{gap:8px 16px}article{padding:14px}.hero svg{height:160px}h2{font-size:22px}big{font-size:26px}}
+@media print{section{break-before:page;padding:0;border:0}section:first-of-type{break-before:auto}article{break-inside:avoid}body{print-color-adjust:exact}label,nav{display:none}}
+</style></head>
+<body><main>
+<header><h1><span class="accent">∿</span> vigil　<small>INSTRUMENT PANEL　 /　 01</small></h1><label><input id="light" type="checkbox"> Light theme</label></header>
+<p>Design studies · Fictional readings from independent scenarios. Use the links to browse. Interface controls inside each study are illustrative.</p>
+<nav id="index"></nav>
+<div id="studies"></div>
+</main>
+<script>
+const names=['Dashboard','Drives','Drive detail','Storage','Cooling','System','Power','Insights','Events','Transitions']
+const jump=(name,i)=>'<a href="#p'+i+'">'+name+'</a>'
+document.querySelector('nav').innerHTML=names.map(jump).join('')
+const tag=(v,c='good')=>'<span class="'+c+'">'+v+'</span>'
+const row=(a,b)=>'<div class="row line"><span>'+a+'</span><span class="mono">'+b+'</span></div>'
+const panel=(name,content)=>'<article><h3>'+name+'</h3>'+content+'</article>'
+const pair=(a,b)=>'<div class="grid">'+a+b+'</div>'
+const bar=n=>'<div class="track"><i style="width:'+n+'%"></i></div>'
+const warn=t=>'<aside class="warn">△　'+t+'</aside>'
+const critical=t=>'<aside class="bad">!　'+t+'</aside>'
+const stats=items=>'<article class="strip">'+items.map(([k,v,d])=>'<div><small>'+k+'</small><big>'+v+'</big><p>'+d+'</p></div>').join('')+'</article>'
+const table=(head,rows)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const colors=['a','b','c','d']
+const svg=s=>'<svg aria-hidden="true" viewBox="0 0 600 180" preserveAspectRatio="none">'+s+'</svg>'
+const rules=[12,51,90,129,168].map(y=>'<path d="M0 '+y+'h600" stroke="var(--edge)"/>').join('')
+function chart(labels,variant=0){
+ const traces=labels.map((label,j)=>{
+ const pts=Array.from({length:151},(_,i)=>{
+ const pulse=i>72&&i<107?1:0
+ const y=variant===3?120-i*.35+Math.sin(i/12)*2:
+ variant===4&&j===0&&i>110?168:
+ 57+j*29+Math.sin(i/9+j)*6+Math.sin(i*2.41+variant)*(j?2:6)-pulse*(29-j*5)+Math.cos(i/3+variant)*3
+ return i*4+','+y.toFixed(1)})
+ return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--'+colors[j]+')" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+ }).join('')
+ return '<div class="row">'+labels.map((k,j)=>'<span style="color:var(--'+colors[j]+')">'+['●','◆','■','▲'][j]+' '+k+'</span>').join('')+'</div>'+svg(rules+traces)+'<footer><span>14:00</span><span>14:20</span><span>14:40</span><span>15:00</span></footer>'
+}
+function page(i,caption,content,status='✓ Live · 2s ago'){
+ return '<section id="p'+i+'"><small>'+String(i+1).padStart(2,'0')+'　 /　 '+caption+'</small><div class="row"><h2>'+names[i]+'</h2>'+tag(status,status.startsWith('✓')?'good':status.startsWith('!')?'bad':'warn')+'</div>'+content+'<footer><span>vigil　 /　 '+names[i]+'</span><a href="#index">Index ↑</a></footer></section>'
+}
+const ok=tag('✓ Online'),pass=tag('✓ Passed'),degraded=tag('△ Degraded','warn')
+const screens=[]
+screens.push(page(0,'ROUTINE CHECK',
+'<p>24 sensors　 ·　 6 fans</p><article class="hero"><div><div class="row"><h3>Temperatures · °C</h3><small>'+tag('1h','accent')+'　 6h　 24h　 7d　 30d　 1y</small></div>'+chart(['CPU','GPU','HBA','Hottest drive'])+'</div><div><h3>Current</h3>'+
+row('CPU','53 °C')+row('GPU','47 °C')+row('HBA','42 °C')+row('Hottest drive','38 °C')+'<p>Drive …7C31 ↗</p></div></article>'+
+stats([['CPU busy','12%','1 min load　1.24'],['Memory','42%','27 of 64 GiB'],['Fullest pool','68%','tank']])+
+'<div class="strip">'+panel('Storage ↗',row('tank',ok)+bar(68)+row('boot',ok)+bar(27))+panel('Drives ↗',row('12 reporting',pass)+row('Warmest','38 °C'))+panel('Power ↗',row('Mains',ok)+row('Battery','100%'))+'</div>'))
+screens.push(page(1,'PHYSICAL LOCATION',
+warn('Drive …7C31 has 2 pending sectors.')+panel('By drive　　 '+tag('By bay','accent')+'　 /　 Cage A',
+'<div class="slots">'+['34','33','38','32','—','36'].map((v,i)=>'<div><small>SLOT 0'+(i+1)+'</small><big>'+v+(i===4?'':'°')+'</big>'+(i===4?'Empty':i===2?tag('△ Pending','warn'):pass)+'</div>').join('')+'</div>'+
+table(['Bay','Occupant','ZFS','Errors','Temp','Health'],[['A01','…84B1',ok,0,'34 °C',pass],['A02','…D285',ok,0,'33 °C',pass],['A03','…7C31',ok,0,'38 °C',tag('△ Pending sectors','warn')],['A04','…47EA',ok,0,'32 °C',pass],['A05','Empty','—','—','—','—'],['A06','…15ED',ok,0,'36 °C',pass]])),'△ Warning'))
+screens.push(page(2,'ONE DISK',
+'<p>All drives　 /　 0x5000c50000007C31　 ·　 sdc　 ·　 A03</p>'+
+pair(panel('Health　 '+tag('△ Pending sectors','warn'),row('Temperature','38 °C')+row('Serial','•••• 7C31')+row('Pending',tag('2','warn'))+row('Reallocated','0')+row('Last answered','4 min ago')),panel('ZFS　 /　 tank',row('mirror-1',ok)+row('Read','0')+row('Write','0')+row('Checksum','0')))+
+panel('Temperature · °C',chart(['This drive'],1))+panel('SMART changes',table(['When','SMART','Reallocated','Pending','Powered on'],[['14:56',pass,0,2,'12,400 h'],['08:09',pass,0,0,'12,393 h']])),'△ Warning'))
+screens.push(page(3,'RESILVER IN PROGRESS',
+warn('tank is degraded. One device is being rebuilt.')+panel('tank　 '+degraded,row('Raw allocation · parity included','34 of 50 TiB　 68%')+bar(68)+row('Resilver · started 42 min ago','36%　 ·　 ETA 16:15')+bar(36)+
+table(['mirror-1','Bay','State','Read','Write','Checksum'],[['…84B1','A01',ok,0,0,0],['…D285','A02',degraded,0,0,2]]))+
+pair(panel('Pool fill · %',chart(['tank'],3)),panel('Pool reads · MB/s',chart(['tank'],1))),'△ Warning'))
+screens.push(page(4,'LOSS OF FAN SPEED',critical('Rear exhaust stalled. Last reported speed 0 rpm.')+
+pair(panel('Fan duty · %',chart(['Rear exhaust','Front intake'],2)),panel('Fan speed · rpm',chart(['Rear exhaust','Front intake'],4)))+
+panel('Channels',table(['Fan','Duty','Speed','State'],[['Front intake','42%','860 rpm',tag('✓ Controlled')],['Rear exhaust','62%','0 rpm',tag('! Stalled','bad')],['Side intake','40%','—',tag('✓ Controlled')]])),'! Critical'))
+screens.push(page(5,'REVIEWING AN EARLIER WINDOW',
+'<aside class="accent">Historical　 /　 16 Dec 2026　14:00–15:00 CET　　 Return to now →</aside>'+
+stats([['Current memory','64 GiB','Installed'],['CPU count','16','Logical CPUs'],['Current uptime','12 days','Since boot']])+
+panel('Memory · GiB',chart(['Used','Available'],1))+pair(panel('CPU · %',chart(['Busy'],2)),panel('Load average',chart(['1 min','5 min','15 min'])))))
+screens.push(page(6,'MAINS LOST',warn('On battery · 74% charge · about 18 minutes remaining')+
+stats([['Runtime estimate','18 min','At the reported load'],['Battery','74%','Discharging'],['Load','32%','288 W']])+
+pair(panel('Shutdown protection',row('Shutdown at','5 min left or 15%')+row('Time to runtime threshold','≈ 13 min')+row('Shutdown margin',tag('+ 3 min'))+row('Watched by','upsmon')),panel('Electrical readings',row('Mains in','0 V')+row('Output','230 V')+row('Last transfer','Low input voltage')+row('Battery temperature','28 °C'))),'△ On battery'))
+const dots=Array.from({length:150},(_,i)=>{
+ const x=(i*97)%570+10,y=152-x*.19+Math.sin(i*37)*19+Math.cos(i)*10
+ return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="var(--a)" opacity=".5"/>'
+}).join('')
+const cells=Array.from({length:360},(_,i)=>'<rect x="'+i%30*20+'" y="'+Math.floor(i/30)*15+'" width="17" height="13" fill="var(--a)" opacity="'+(.12+(Math.floor(i/30)===3?.65:.28)*Math.abs(Math.sin(i*37)))+'"/>').join('')
+screens.push(page(7,'HISTORICAL ANALYSIS','<p>7 days　　 '+tag('30 days','accent')+'</p>'+
+pair(panel('Fan response', '<p>Front intake · Duty (%) by CPU temperature (°C)</p>'+svg(rules+dots+'<path d="M10 150L580 42" stroke="var(--b)" stroke-width="3"/>')+'<small>Points are observations. Line shows mean duty.</small>'),panel('Daily rhythm','<p>CPU busy · 2-hour intervals · Local time</p>'+svg(cells)+'<footer><span>17 Nov</span><span>16 Dec</span></footer>'))+
+panel('Capacity forecast',table(['Pool','Fill','Daily change','80%','90%'],[['tank','68%','+0.20 pt','15 Feb','6 Apr'],['boot','27%','0.00 pt','Not at this rate','Not at this rate']]))+
+panel('Data gaps',row('Temperatures','100% coverage')+row('UPS','97% coverage · 1 gap'))))
+screens.push(page(8,'READING BACK THROUGH AN INCIDENT',
+'<p>'+tag('All','accent')+'　　 Warnings and worse　　 Critical</p>'+
+panel('Today　 /　 17 December',row(tag('✓ Info')+'　 Rear exhaust recovered','14:42:00')+row(tag('! Critical','bad')+'　 Rear exhaust stalled','14:39:12')+row('Info　 Mains power restored','14:31:09')+row(tag('△ Warning','warn')+'　 UPS on battery','14:29:00')+row('Info　 Dashboard reconnected','13:48:10'))+
+'<p style="margin-top:16px">Load older ↓</p>'))
+screens.push(page(9,'EXCEPTION PATTERNS',
+critical('vigil-core unreachable · Reconnecting automatically. Readings last received at 14:32:08.')+
+warn('Last known · tank degraded')+
+pair(panel('History unavailable','<p>Could not load this window. Current readings are still available.</p><br>'+tag('Retry','accent')),panel('No samples in this window','<p>Try a longer time range or check the source coverage in Insights.</p>'))+
+pair(panel('Waiting for data','<p>The stream is connected. Waiting for the first snapshot.</p>'),panel('No UPS configured','<p>Power monitoring is disabled for this host.</p>'))+
+'<footer>Independent examples of notice and empty-state treatments</footer>','! Connection lost'))
+document.querySelector('#studies').innerHTML=screens.join('')
+</script></body></html>
