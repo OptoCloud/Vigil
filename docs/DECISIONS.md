@@ -338,15 +338,10 @@ Now pushing a tag `vMAJOR.MINOR.PATCH` (semver, since 2026-11-16; dated `vYYYY.M
 that) on a commit master contains runs
 `.github/workflows/release.yml`: every check in `check.yml`, then vigild and `vigil-core.tar.gz`
 built from the tagged tree, attested with GitHub's build provenance and published as the
-release. When the `DEPLOY_REPOSITORY` secret names one, it dispatches `vigil-release` with the
-tag to that repository, which owns what the host runs: its workflow verifies the attestations,
-pins the two sha256s, commits, and asks the host to apply that commit. Without it, a tag only
-publishes. The deployment is not described here: it is the deployment's, and this repository
-is public.
+release. If `DEPLOY_WS_URL` is set, a separate job sends the signed GitHub Actions identity
+over WebSocket. A receiver can verify the source and choose how to install the release.
 
-The chain's trust is arranged so no single secret is worth much:
-
-- `HOSTS_DISPATCH_TOKEN`, here, can only start the deployment repository's workflows.
+- The job uses a short-lived identity scoped to the endpoint.
 - The deployment's credentials should reach the host only as a user whose login shell runs one
   command, which installs only what the deployment repository pins at a commit, after
   checking each sha256. A leaked key can then re-deploy a release that was already verified,
