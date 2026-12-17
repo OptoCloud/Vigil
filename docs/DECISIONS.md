@@ -338,11 +338,8 @@ Now pushing a tag `vMAJOR.MINOR.PATCH` (semver, since 2026-11-16; dated `vYYYY.M
 that) on a commit master contains runs
 `.github/workflows/release.yml`: every check in `check.yml`, then vigild and `vigil-core.tar.gz`
 built from the tagged tree, attested with GitHub's build provenance and published as the
-release. A separate job sends the repository, tag ref and commit to `DEPLOY_REPOSITORY`
-using `repository_dispatch`. The destination verifies both attestations before pinning.
+release. The deployment repository verifies both attestations before pinning.
 
-- Scope `DEPLOY_DISPATCH_TOKEN` to the deployment repository. Its Contents write
-  permission also permits repository writes. Keep it out of build steps.
 - The deployment's credentials should reach the host only as a user whose login shell runs one
   command, which installs only what the deployment repository pins at a commit, after
   checking each sha256. A leaked key can then re-deploy a release that was already verified,
