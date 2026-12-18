@@ -10,5 +10,6 @@ daemon/scripts/** text eol=lf
 # C# is LF everywhere because .editorconfig says so and `dotnet format --verify-no-changes`
 # enforces it: with core.autocrlf on Windows, every file checked out CRLF failed the check.
 core/** text eol=lf
+daemon/contract.json text eol=lf
 # Web sources are LF for the same reason: prettier --check enforces it.
 web/** text eol=lf

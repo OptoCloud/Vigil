@@ -9,7 +9,7 @@ namespace Vigil.Core.Tests;
 public sealed class RetryingNotifierTests
 {
     /// <summary>A channel that fails as many times as it is told to, and records every attempt.</summary>
-    private sealed class FlakyDelivery(int failures) : IDelivery
+    private sealed class FlakyDelivery(int failures, Exception? exception = null) : IDelivery
     {
         private int _remaining = failures;
 
@@ -28,6 +28,11 @@ public sealed class RetryingNotifierTests
         {
             Attempts.Add(notification.Event.Message);
             var failed = _remaining-- > 0;
+            if (failed && exception is not null)
+            {
+                throw exception;
+            }
+
             if (!failed && notification.Event.Message == SettleOn)
             {
                 Settled.TrySetResult();
@@ -73,6 +78,19 @@ public sealed class RetryingNotifierTests
     private static Notification About(string message) => new(new NewEvent(Severity.Critical, "k", message), IsAllClear: false);
 
     private static Task Within(Task task) => task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task UnexpectedFailureDoesNotStopTheQueue(bool cancelled)
+    {
+        var delivery = new FlakyDelivery(1, cancelled ? new OperationCanceledException() : new InvalidOperationException());
+        await using var notifier = new RetryingNotifier(delivery, new RecordingLogger(), new ImpatientTime());
+        notifier.Send(About("first"));
+        notifier.Send(About("last"));
+        await Within(delivery.Settled.Task);
+        Assert.Equal(["first", "first", "last"], delivery.Attempts);
+    }
 
     [Fact]
     public async Task AFailedAttemptIsRetriedAfterEachWaitInTurn()

@@ -67,7 +67,7 @@ public sealed class RetryingNotifier : INotifier, IAsyncDisposable
                 await DeliverAsync(notification, _stopping.Token).ConfigureAwait(false);
             }
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (_stopping.IsCancellationRequested)
         {
             // Stopping: what is still queued is lost with the process, as documented above.
         }
@@ -77,7 +77,18 @@ public sealed class RetryingNotifier : INotifier, IAsyncDisposable
     {
         for (var attempt = 0; ; attempt++)
         {
-            if (await _delivery.TryDeliverAsync(notification, stopping).ConfigureAwait(false) is not { } failure)
+            string? failure;
+            try
+            {
+                failure = await _delivery.TryDeliverAsync(notification, stopping).ConfigureAwait(false);
+            }
+            catch (Exception error) when (!stopping.IsCancellationRequested)
+            {
+                // Provider messages can contain credentials or recipient addresses.
+                failure = error.GetType().Name;
+            }
+
+            if (failure is null)
             {
                 return;
             }
