@@ -10,5 +10,7 @@ const bundle = await build({
 })
 const license = readFileSync(local('node_modules/three/LICENSE'),'utf8')
 const template = readFileSync(local('template.html'),'utf8')
+  .replace('/* study styles */',()=>readFileSync(local('study.css'),'utf8'))
+  .replace('/* study pages */',()=>'const readings='+readFileSync(local('readings.json'),'utf8')+';\n'+['study.js','inventory.js','history.js','charts.js'].map(name=>readFileSync(local(name),'utf8')).join('\n'))
 const inline = '<script>\n/*! '+license+' */\n'+bundle.outputFiles[0].text.replace(/[ \t]+$/gm,'')+'\n</script>'
 writeFileSync(local('../optocloud-n5.html'),template.replace('<!-- N5 mesh -->',()=>inline))

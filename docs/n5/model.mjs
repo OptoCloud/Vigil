@@ -2,7 +2,11 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js'
 
-export function buildN5(gaming=true){
+// Six measured channels, then illustrative GPU and PSU speeds.
+export const fanRPM=[716,726,616,561,2710,1134,1050,800]
+export const radiansPerRPM=2*Math.PI/60
+export function buildN5(){
+ const rotors=[]
  const model=new T.Group(); model.name='Jonsbo N5'
  const pi=Math.PI,materials={},cache=new Map()
  function mat(name,color,metalness=.48,roughness=.45){
@@ -39,7 +43,7 @@ export function buildN5(gaming=true){
  }
  function screw(g,x,y,z){disk(g,steel,x,y,z,2.6,1.4,12);disk(g,black,x,y,z+.8,1.35,.4,6)}
  const beige=mat('Noctua beige',0xe3cba8,.03),brown=mat('Noctua brown',0x723e31,.06)
- const white=mat('White print',0xfafafa,.05),cyan=mat('Eagle blue',0x3797d7,.2)
+ const white=mat('White print',0xfafafa,.05)
  function label(g,text,m,x,y,z,size){
   const glyph={A:'25755',B:'65656',C:'34443',D:'65556',E:'74647',F:'74644',G:'34553',I:'72227',L:'44447',O:'25552',R:'65655',S:'34216',T:'72222',Y:'55222'}
   const shapes=[]
@@ -52,7 +56,7 @@ export function buildN5(gaming=true){
   }
   return part(g,new T.ShapeGeometry(shapes),m,x,y,z)
  }
- function rotor(g,x,y,z,r,noctua=false){
+ function rotor(g,x,y,z,r,channel,noctua=false,direction=-1){
   if(noctua){
    const w=r*2.09
    box(g,beige,x,y,z+1,w,w,5,2)
@@ -64,6 +68,8 @@ export function buildN5(gaming=true){
    part(g,new T.TorusGeometry(r*.97,r*.045,8,56),beige,x,y,z+4)
   }
   disk(g,black,x,y,z+2,r*.96,4,56)
+  const pivot=group('Rotor '+rotors.length,model,x,y,z)
+  rotors.push({pivot,parent:g,channel,direction})
   const shape=new T.Shape()
   shape.moveTo(.22*r,0)
   shape.bezierCurveTo(.46*r,-.17*r,.8*r,-.22*r,.91*r,-.05*r)
@@ -72,10 +78,11 @@ export function buildN5(gaming=true){
   shape.closePath()
   const blade=new T.ExtrudeGeometry(shape,{depth:1.2,bevelEnabled:false,curveSegments:8})
   for(let i=0;i<9;i++){
-   part(g,blade,noctua?brown:fan,x,y,z+4.4,0,0,i*2*pi/9)
+   part(pivot,blade,noctua?brown:fan,0,0,4.4,0,0,i*2*pi/9)
   }
-  disk(g,noctua?brown:rubber,x,y,z+6,r*.31,3,40)
-  disk(g,noctua?brown:steel,x,y,z+7.5,r*.24,.5,32)
+  disk(pivot,noctua?brown:rubber,0,0,6,r*.31,3,40)
+  disk(pivot,noctua?brown:steel,0,0,7.5,r*.24,.5,32)
+  return pivot
  }
  // A single bent sheet with concentric arcs. Bend radius estimated from
  // the front elevation. Both shells use the same cross-section.
@@ -146,10 +153,10 @@ export function buildN5(gaming=true){
  }
  for(const z of [-133,-35]){
   box(cooler,black,55,98,z-3,116,116,5,2)
-  rotor(cooler,55,98,z,56,true)
+  rotor(cooler,55,98,z,56,z===-35?0:1,true)
  }
- const length=gaming?282:242,width=gaming?117:124
- const gpu=group('Gigabyte RTX 3060 '+(gaming?'Gaming OC':'Eagle OC'),model,-13,72,-185+length/2)
+ const length=282,width=117
+ const gpu=group('Gigabyte RTX 3060 Gaming OC',model,-13,72,-185+length/2)
  gpu.rotation.y=-pi/2
  plate(gpu,dark,0,2,length,width,4,7)
  box(gpu,black,0,0,15,length-4,width-8,23,2)
@@ -165,23 +172,23 @@ export function buildN5(gaming=true){
   cheek.lineTo(x,y*.18)
   cheek.lineTo(x-sign*15,y*.72);cheek.lineTo(x-sign*57,y)
   cheek.closePath()
-  part(gpu,new T.ExtrudeGeometry(cheek,{depth:2.4,bevelEnabled:false}),gaming?silver:graphite,0,0,33)
+  part(gpu,new T.ExtrudeGeometry(cheek,{depth:2.4,bevelEnabled:false}),silver,0,0,33)
   for(let i=0;i<11;i++)box(gpu,rubber,sign*(length/2-1),i*8-40,16,2,4,17)
   for(let i=0;i<8;i++)disk(gpu,trim,-length/2+13+i*(length-26)/7,sign*(width/2-6),0,1.65,1,10)
  }
  for(let i=0;i<16;i++)box(gpu,black,length/2-26,-38+5*i,-.2,35,3,1)
  label(gpu,'GIGABYTE',white,-15,0,-.6,2.6).rotation.y=pi
- const count=gaming?3:2
+ const count=3
  for(let i=0;i<count;i++){
   const x=length*((i+.5)/count-.5)
-  rotor(gpu,x,0,33,gaming?42:51)
-  part(gpu,new T.TorusGeometry(gaming?41:50,1.3,8,64),rubber,x,0,37)
-  label(gpu,'GIGABYTE',black,x,0,41,.53)
+  const hub=rotor(gpu,x,0,33,42,6,false,i===1?1:-1)
+  part(gpu,new T.TorusGeometry(41,1.3,8,64),rubber,x,0,37)
+  label(hub,'GIGABYTE',black,0,0,8,.53)
  }
  for(const sign of [-1,1]){
-  box(gpu,gaming?silver:steel,sign*length*.29,sign*(width/2-7),34,length*.33,6,3,1).rotation.z=-.08
+  box(gpu,silver,sign*length*.29,sign*(width/2-7),34,length*.33,6,3,1).rotation.z=-.08
  }
- label(gpu,gaming?'GIGABYTE':'EAGLE',gaming?white:cyan,0,width/2-8,35,1.65)
+ label(gpu,'GIGABYTE',white,0,width/2-8,35,1.65)
  box(gpu,dark,-40,width/2-1,17,107,3,23,1)
  label(gpu,'GIGABYTE',white,-40,width/2+1,17,2.2).rotation.x=-pi/2
  box(gpu,black,62,width/2,15,22,6,12)
@@ -194,7 +201,7 @@ export function buildN5(gaming=true){
  const bracket=group('LSI cooling - ABS mount',model,-124,51,-97)
  bracket.rotation.y=-pi/2
  box(bracket,dark,0,0,0,60,60,4,2)
- rotor(bracket,0,0,3,27,true)
+ rotor(bracket,0,0,3,27,4,true)
  for(const x of [-26,26])for(const y of [-26,26])screw(bracket,x,y,4)
  for(let i=0;i<2;i++){
   const ssd=group('Samsung 870 EVO 500 GB - ATA '+(i+1),model,-161,105,-72+i*111)
@@ -209,7 +216,7 @@ export function buildN5(gaming=true){
  box(psu,dark,-119,-84,-105,86,149,158,3)
  const psuFan=group('Power supply intake',model,-162,-84,-105)
  psuFan.rotation.y=-pi/2
- rotor(psuFan,0,0,0,57)
+ rotor(psuFan,0,0,0,57,7)
  for(let r=14;r<60;r+=5)part(psuFan,new T.TorusGeometry(r,.8,6,48),dark,0,0,9)
  for(let a of [-1,1])box(psuFan,black,0,0,10,121,3,2).rotation.z=a*pi/4
  disk(psuFan,dark,0,0,11,15,2)
@@ -265,7 +272,7 @@ export function buildN5(gaming=true){
  for(let x of [-78,78]){
   const intake=group(x<0?'GPU and LSI intake':'CPU intake')
   box(intake,dark,x,96,178,138,138,24,3)
-  rotor(intake,x,96,192,65,true)
+  rotor(intake,x,96,192,65,x<0?3:2,true)
  }
  for(let i=-42;i<=42;i++)box(fascia,mesh,i*4,96,200,1.12,145,1.4)
  for(let i=-18;i<=18;i++)box(fascia,mesh,0,96+i*4,200.5,337,1.05,1)
@@ -324,7 +331,7 @@ export function buildN5(gaming=true){
  for(const [x,y] of [[-73,104],[-113,-91],[2,-91]]){
   if(y>0)box(rear,black,x,y,2,113,113,1)
   if(y<0){
-   rotor(rear,x,y,1,54,true)
+   rotor(rear,x,y,1,54,5,true,1)
    box(rear,dark,x,y,-14,113,113,24,2)
   }
   for(let i=-6;i<=6;i++)for(let sign of [-1,1])box(rear,body,x+i*8.5,y+sign*29,11,4,55,2)
@@ -409,5 +416,6 @@ export function buildN5(gaming=true){
  }
  model.updateMatrixWorld(true)
  for(const panel of panels)lid.attach(panel)
- return {model,bays,door,lid,fasteners}
+ for(const {pivot,parent} of rotors)parent.add(pivot)
+ return {model,bays,door,lid,fasteners,rotors}
 }

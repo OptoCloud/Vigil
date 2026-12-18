@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vigil · Optocloud N5 / Seven designs</title>
+<title>Vigil · Orion design studies</title>
 <style>
 *{box-sizing:border-box}body{--bg:#161718;--paper:#202224;--edge:#36393c;--fg:#f4f3ef;--sub:#b0b5bb;--blue:#8ebeff;--ok:#83d4ad;--warn:#f2be71;--bad:#ff9388;background:var(--bg);color:var(--fg);margin:0;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body.light{--bg:#f5f5f2;--paper:#fff;--edge:#dadcdb;--fg:#1f2428;--sub:#58636b;--blue:#245fa9;--ok:#1f7552;--warn:#935700;--bad:#ae3026}
@@ -32,14 +32,134 @@ main{max-width:1480px}.tools{border:1px solid var(--edge)}.tools select{max-widt
 [data-d="6"] h3{text-transform:uppercase;font:600 13px monospace;letter-spacing:1px}
 .stage{height:390px;position:relative;overflow:hidden;isolation:isolate;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#8a9aa62b,transparent 70%);border-radius:8px}
 .stage:active{cursor:grabbing}.stage:focus-visible{outline:2px solid var(--blue)}
-.stage{height:clamp(360px,48vw,600px)}.stage canvas{display:block}.stage .overlay{inset:12px auto auto 12px;font-size:12px;pointer-events:none;gap:9px;border-radius:6px}.traylist{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px}.traylist button{font-size:12px;padding:5px 1px}.traylist button.active{outline:2px solid var(--blue)}@media(max-width:540px){.traylist{grid-template-columns:repeat(4,1fr)}}.buttons{display:flex;flex-wrap:wrap;gap:5px}.buttons button{font-size:12px;padding:6px 9px}.buttons [aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.stage{height:clamp(360px,48vw,600px)}.stage canvas{display:block}.stage .overlay{inset:12px auto auto 12px;font-size:12px;pointer-events:none;gap:9px;border-radius:6px}.buttons{display:flex;flex-wrap:wrap;gap:5px}.buttons button{font-size:12px;padding:6px 9px}.buttons [aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 .inspect{margin:12px 0;padding:12px;border-radius:6px;background:var(--bg)}.inspect button{font-size:12px}.viewer details{margin-top:9px;font-size:12px;color:var(--sub)}.viewer summary{cursor:pointer}.viewer label{display:inline-block;margin:8px}
 @media(max-width:980px){.layout{grid-template-columns:1fr}.tools select{max-width:100%}.stack .temp{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.stage{height:300px}.stack .temp{grid-template-columns:repeat(2,1fr)}.tools label{width:100%}.tools select{width:100%}.tools{padding:9px}.viewer{padding:10px!important}}
 .overlay{position:absolute;inset:6px;background:#111820f5;color:#d3eef4;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:6px;font:14px Consolas,monospace}.overlay span{grid-column:1/-1;border-top:1px solid #3c5059;padding:6px}.overlay strong{color:#ff8273}.readout{padding:16px;background:#262622;color:#ffaf74;font:22px Consolas,monospace;border-radius:7px;margin-bottom:16px}
 @media(min-width:981px){[data-d="1"] .layout .grid,[data-d="6"] .layout .grid{grid-template-columns:1fr}.layout .temp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1250px){.stack .grid{grid-template-columns:1fr}}
-.isolated .traylist,.isolated .traylist~*{display:none}
+.isolated .driveDetails,.isolated .driveDetails~*{display:none}
+/* Orion: a single canvas with a chassis study and a thermal register. */
+body[data-d="7"]{--bg:#f6f5f0;--paper:#fff;--fg:#212321;--sub:#60635e;--edge:#d6d7ce;--blue:#aa431e;--ok:#286345;--bad:#a52a20;--warn:#905115;--ink:#b8471e;--wash:#ebeae3;font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body[data-d="7"].dark{--bg:#191b1a;--paper:#222524;--fg:#f4f3ec;--sub:#b4b7ae;--edge:#3c403d;--blue:#ffa574;--ink:#ff9765;--ok:#95daba;--bad:#ff8c80;--warn:#f4bb7d;--wash:#262927}
+#mast{display:none}
+[data-d="7"] main{max-width:1340px;margin:auto;padding:0 clamp(18px,4vw,60px) 34px;display:flex;flex-direction:column}
+[data-d="7"] header{display:none}
+[data-d="7"] #mast{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-1.5px;margin-right:30px}
+#mast i{display:block;transform:skew(-22deg);width:6px;height:21px;background:var(--ink);box-shadow:9px 0 var(--ink);margin-right:11px}
+[data-d="7"] nav{gap:0;border-bottom:1px solid var(--edge);margin:0 0 30px}
+[data-d="7"] nav button{padding:22px 11px 20px;font-size:14px;font-weight:500;letter-spacing:-.2px;color:var(--sub)}
+[data-d="7"] nav button[aria-current]{border-color:var(--ink);color:var(--fg)}
+[data-d="7"] nav button:last-child{margin-left:auto}
+[data-d="7"] .tools{order:3;background:transparent;border:none;border-top:1px solid var(--edge);padding:16px 0;margin:18px 0 0;border-radius:0}
+[data-d="7"] footer{order:4}
+[data-d="7"] section{background:none;border:none;box-shadow:none;border-radius:0;padding:0;min-width:0}
+[data-d="7"] .grid,[data-d="7"] .summary{gap:32px}
+[data-d="7"] h3{font-size:18px;letter-spacing:-.6px;font-weight:600}
+[data-d="7"] .link{color:var(--sub)}
+[data-d="7"] .track{height:3px;background:var(--edge)}
+[data-d="7"] .track i{background:var(--fg)}
+[data-d="7"] .item{padding:9px 0}
+[data-d="7"] .item b{font-weight:500}
+[data-d="7"] .stage{background:none;height:clamp(325px,34vw,438px);border-radius:0}
+[data-d="7"] section.viewer .stage{height:clamp(350px,48vw,595px)}
+[data-d="7"] .viewer{max-width:980px;margin:auto}
+[data-d="7"] .inspect{background:var(--wash)}
+[data-d="7"] .full{margin-top:0}
+[data-d="7"] #view>.row{margin-bottom:22px}
+[data-d="7"] .overview>.row{display:none}
+.machineTitle{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--fg)}
+.machineTitle h2{font-size:clamp(40px,4.2vw,63px);font-weight:570;letter-spacing:-.065em;line-height:1.14}
+.machineTitle p{margin-top:7px;font-size:14px}
+.machineTitle>div:last-child{text-align:right}
+.machineTitle strong{font-weight:550;font-size:15px}
+.machineTitle strong.ok:before{content:'';display:inline-block;background:currentColor;width:8px;height:8px;border-radius:100%;margin:0 8px 1px 0}
+.machineTitle time{display:block;font:12px/1.8 Consolas,monospace;color:var(--sub)}
+.cabinet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:clamp(22px,5vw,78px);padding:18px 0 26px}
+.cabinet figure{margin:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.cabinet figcaption{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.cabinet button{background:none;border:none;padding:6px 0;border-radius:0;color:var(--sub);font-size:14px}
+.cabinet button[aria-pressed=true]{color:var(--fg);box-shadow:0 2px var(--ink);font-weight:600}
+.cabinet button:hover,.lower button:hover{color:var(--ink);outline:none}
+.register{align-self:center}
+.register .row{margin-bottom:14px}
+.register .row>div{display:flex;gap:20px}
+.register .row button{font-size:17px;letter-spacing:-.45px}
+.reading{display:grid;align-items:center;grid-template-columns: minmax(125px,1.3fr) 1fr 84px;gap:12px;border-top:1px solid var(--edge);min-height:clamp(56px,5vw,72px)}
+.reading small{display:block}
+.reading b{font-size:15px;font-weight:550;letter-spacing:-.2px}
+.reading svg{width:100%;height:33px;color:var(--ink)}
+.reading output{text-align:right;font-size:23px;letter-spacing:-.9px;font-weight:500}
+.reading output span{font-size:14px;color:var(--sub);margin-left:4px;letter-spacing:0}
+.reading .mono{font:12px Consolas,monospace}
+.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;border-top:1px solid var(--fg);padding:22px 0 30px}
+.lower section>.row:first-child{margin-bottom:18px}
+.lower section>.row:first-child button{font-size:18px}
+.lower section{font-size:14px}
+.lower .item{border:none}
+.lower .track{margin-top:4px}
+.lower section .ok{color:var(--sub);font-size:12px}
+.lower section .row{gap:5px}
+[data-d="7"] .below{border-top:1px solid var(--fg);padding:20px 0}
+[data-d="7"] .below button.link{font-size:18px}
+@media(max-width:950px){[data-d="7"] nav button{padding:14px 7px 12px;font-size:13px}[data-d="7"] #mast{margin-right:10px}.reading{grid-template-columns:1.5fr 1fr 65px;gap:6px}.reading output{font-size:20px}.cabinet{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)}.cabinet figcaption{gap:13px}.cabinet button{font-size:13px}}
+@media(max-width:675px){.cabinet{grid-template-columns:1fr;gap:25px}.lower{grid-template-columns:1fr;gap:25px}[data-d="7"] nav{margin-bottom:20px}[data-d="7"] #mast{width:100%;margin:14px 0 2px 5px}[data-d="7"] nav button{padding:8px 7px}[data-d="7"] nav button:last-child{margin-left:0}.machineTitle{gap:10px;align-items:flex-start;flex-wrap:wrap}.machineTitle>div:last-child{text-align:left}.machineTitle p{margin-top:3px}.cabinet{padding-top:0}.cabinet .stage{max-height:310px}.reading{grid-template-columns:1.3fr 1fr 75px}.lower section>.row:first-child{margin-bottom:8px}.lower section+section{border-top:1px solid var(--edge);padding-top:20px}}
+[data-d="7"] #mast{color:var(--fg)}
+.machineTitle .ok:before{content:'';display:inline-block;background:currentColor;width:8px;height:8px;border-radius:100%;margin:0 8px 1px 0}
+.cabinet .stage canvas{mask-image:linear-gradient(black 92%,transparent 100%),linear-gradient(90deg,transparent,black 9%,black 91%,transparent);mask-composite:intersect}
+[data-d="7"] .cabinet figcaption button{min-height:36px}
+[data-d="7"] .cabinet figcaption{gap:14px}
+[data-d="7"] .register .fan{min-height:52px}
+@media(min-width:676px) and (max-width:800px){
+ [data-d="7"] #mast{margin-right:5px;font-size:19px}
+ [data-d="7"] nav button{padding:14px 5px;font-size:12px}
+ .reading small{font-size:11px}.reading b{font-size:13px}
+ .reading{grid-template-columns:1.4fr 1fr 61px;min-height:49px}
+ .reading output{font-size:18px}.reading output span{font-size:12px}
+ .lower{gap:20px}.lower section{font-size:13px}.lower h3{font-size:15px}
+ [data-d="7"] .cabinet figcaption{gap:10px}
+}
+@media(max-width:485px){
+ [data-d="7"] nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ [data-d="7"] #mast{grid-column:1/-1}
+ [data-d="7"] nav button{text-align:left;padding-left:0}
+ .machineTitle{display:block}.machineTitle>div:last-child{margin-top:14px}
+ .machineTitle time{font-size:11px}
+ .reading{grid-template-columns:minmax(95px,1.6fr) 1fr 63px}
+ [data-d="7"] .cabinet figcaption{gap:10px}
+}
+.viewChoice{display:flex;gap:16px;margin:14px 0;align-items:center}
+.viewChoice button,.meters button{border:0;background:none;border-radius:0;text-align:left}
+.viewChoice button{padding:6px 0;color:var(--sub);border-bottom:2px solid transparent}
+.viewChoice [aria-pressed=true]{color:var(--fg);border-color:var(--ink);font-weight:600}
+.viewChoice small{margin-left:auto;text-align:right}
+.meters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:7px;overflow:hidden}
+.meters button{padding:15px 17px;min-width:0;background:color-mix(in srgb,var(--paper) 50%,var(--bg));display:flex;flex-direction:column;gap:4px}
+.meters button:hover,.meters button:focus-visible{background:var(--wash);outline-offset:-3px}
+.meters b{font-size:14px;font-weight:600}
+.meters output{font:550 clamp(28px,3vw,41px)/1.18 system-ui;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.meters em{font:normal 17px system-ui;color:var(--sub);letter-spacing:0;margin-left:4px}
+.meters svg{width:100%;height:36px;margin-top:auto;padding-top:6px}
+.meters.load{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 24px}
+.meters.load button{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+.meters.load output{grid-column:2;grid-row:1/3;font-size:29px}
+.meters.load .track{grid-column:1/-1;margin:6px 0 0}
+.meters.load .track i{min-width:1px}
+.overview .cabinet.secondary{border-top:1px solid var(--fg);align-items:center;grid-template-columns:1fr 1fr}
+[data-d="7"] .secondary .stage{height:310px}
+.snapshotTitle h2{font-size:36px}
+.snapshotTitle p{margin-top:2px}
+.snapshotTitle{padding-bottom:16px}
+@media(max-width:1050px){.meters button{padding:12px}.meters.load button{display:flex;align-items:stretch}.meters.load .track{margin-top:auto}.meters.load small{margin-bottom:6px}}
+@media(max-width:900px){.meters{grid-template-columns:repeat(3,minmax(0,1fr))}.meters button{display:grid;grid-template-columns:1fr auto;align-items:center}.meters output{grid-column:2;grid-row:1/3}.meters svg{grid-column:1/-1;height:29px}.meters small{font-size:12px}}
+@media(max-width:675px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.meters button{display:flex;align-items:stretch}.meters.load{grid-template-columns:1fr}.meters.load button{display:grid}.overview .cabinet.secondary{grid-template-columns:1fr}.secondary figure{order:2}.meters.load small{margin-bottom:0}.meters.load .track{margin-top:4px}.meters b{font-size:13px}.machineTitle.snapshotTitle{display:flex}.snapshotTitle time{font-size:11px}.snapshotTitle>div:last-child{margin:0}}
+.stage .pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.issues{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.issues button{font-size:13px}
+.guide .inspect p{margin:6px 0}
+[data-d="7"] section.guide .stage{height:clamp(310px,40vw,450px)}
+/* study styles */
 </style>
 <main>
 <div class="tools"><label>Design <select id="design"></select></label><label>Scenario <select id="scenario" aria-label="Scenario"></select></label><div class="row"><button id="reset">Captured state</button><button id="theme">Light / dark</button></div></div>
@@ -117,11 +237,11 @@ let s=0,page=0,selected=8,filter='All',byDrive=false
 const is=(...a)=>a.includes(s)
 const tag=(t,c='ok')=>'<span class="'+c+'">'+t+'</span>'
 const row=(k,v)=>'<div class="row item"><span>'+k+'</span><b>'+v+'</b></div>'
-const panel=(t,v,link='')=>'<section><div class="row"><h3>'+t+'</h3>'+link+'</div>'+v+'</section>'
+const panel=(t,v,link='')=>!t?v:design===7&&link?'<section><div class="row"><h3>'+t+'</h3>'+link.replace(/>[^<]*↗/, '>↗').replace('class="link"','class="link" aria-label="Open '+t+'"')+'</div>'+v+'</section>':'<section><div class="row"><h3>'+t+'</h3>'+link+'</div>'+v+'</section>'
 const grid=(...v)=>'<div class="grid">'+v.join('')+'</div>'
 const bar=n=>'<div class="track"><i style="width:'+n+'%"></i></div>'
 const go=(n,label)=>'<button class="link" onclick="goto('+n+')">'+label+' ↗</button>'
-function goto(n){page=n;render()}
+function goto(n){if(n!==9)guide=null;page=n;if(design===7&&n===0&&closeup){cabinetMode('closed');window.scrollTo(0,0);return}render();window.scrollTo(0,0)}
 function pick(i){selected=i;goto(8)}
 const colors=['#78aaff','#df885d','#45b58e','#dca83d','#d675a8','#72ae5c']
 function plot(i,large=false){
@@ -153,17 +273,33 @@ const driveModels=['ST4000NE001','ST4000VN008','ST4000NE001','ST4000VN008','ST40
 const modelOf=d=>d[0]>12?'Samsung 870 EVO 500 GB':'Seagate '+driveModels[d[0]-1]
 function detail(){const i=selected,d=drive(i),missing=i===8&&s===15
  if(!d)return panel('Drive …e40598','Not currently reported. Last captured reallocated count 1,048.',go(1,'Drives'))
- return grid(panel('…'+d[1],row('Model',modelOf(d))+row('Location',locationOf(i))+row('Pool',poolOf(i))+row('Temperature',s===12&&i===4?'Unavailable':d[2]+' °C')+row('Power-on hours',missing?'—':d[3].toLocaleString('en-US')),go(1,'Drives')),panel('SMART',row('Overall result',missing?'—':i===8&&s===16?tag('Failed','bad'):tag('Passed'))+row('Self-test',missing?'—':i===8&&s===17?tag('Failed','bad'):'Passed')+row('Reallocated',missing?'—':d[4].toLocaleString('en-US'))+row('Pending',missing?'—':i===8&&s===18?2:d[5]??'—')+row('Assessment',smart(i))))}
+ return grid(panel('…'+d[1],row('Model',modelOf(d))+row('Location',locationOf(i))+row('Pool',poolOf(i))+row('Temperature',s===12&&i===4?'Unavailable':d[2]+' °C')+row('Power-on hours',missing?'—':d[3].toLocaleString('en-US')),go(1,'Drives')+(i<12?'<button onclick="locate('+i+')">Locate in 3D</button>':'')),panel('SMART',row('Overall result',missing?'—':i===8&&s===16?tag('Failed','bad'):tag('Passed'))+row('Self-test',missing?'—':i===8&&s===17?tag('Failed','bad'):'Passed')+row('Reallocated',missing?'—':d[4].toLocaleString('en-US'))+row('Pending',missing?'—':i===8&&s===18?2:d[5]??'—')+row('Assessment',smart(i))))}
 function pools(){
  if(is(24,25,55))return panel('Storage',cases[s][2])
  return panel('Storage',['void','rpool','scratch'].map((k,i)=>{const status=i===0&&is(7,20,22)?tag('△ Degraded','warn'):i===0&&s===23?tag('2 permanent errors','bad'):i===2&&s===19?tag('Unavailable','bad'):tag('Online')
  return '<div class="row"><b>'+k+'</b>'+status+'<span>'+['45.4%','52.7%','<0.1%'][i]+'</span></div>'+bar([45.4,52.7,.00005][i])}).join('')+(is(21,22)?row(s===21?'Scrub':'Resilver','36%')+bar(36):''),go(2,'Storage'))
 }
 function storage(){return grid(pools(),is(24,25,55)?panel('Membership','Unavailable'):panel('Pool topology',row('void','RAIDZ2 · 8 drives')+row('Available spares',is(13,22,52)?1:2)+row('rpool','Mirror · ATA 1 + 2')+row('scratch',s===19?'Missing':'4-bay · 1')+row('Last void scrub','13 Dec · 04:33 UTC')))+'<div class="full">'+rack()+'</div>'}
-function fans(){return panel('Fans',s===57?'No channels reported.':[['CPU cooler front',42,716],['CPU cooler rear',42,726],['CPU intake',38,616],['GPU / LSI intake',44,561],['LSI cooling',49,2710],['Drive cage',61,1134]].map(([k,d,r],i)=>{
- let stall=i===4&&is(7,26),unknown=i===5&&is(27,56)
+let fanPaused=false
+function fanSpeeds(){
+ const speeds=window.n5RPM.slice()
+ if(is(7,26))speeds[4]=0
+ if(is(27,56))speeds[5]=null
+ if(s===57)speeds.fill(null,0,6)
+ return speeds
+}
+function fanControl(){
+ const frozen=is(3,4,5,59)
+ const label=matchMedia('(prefers-reduced-motion: reduce)').matches?'Reduced motion':frozen?'Last known':fanPaused?'Play fans':'Pause fans'
+ return '<button class="link" data-motion '+(frozen||label==='Reduced motion'?'disabled':'')+'>'+label+'</button>'
+}
+function fans(compact=false){
+ const speeds=fanSpeeds()
+ return panel(compact?'':'Fans',s===57?'No channels reported.':[['CPU cooler front',42],['CPU cooler rear',42],['CPU intake',38],['GPU / LSI intake',44],['LSI cooling',49],['Drive cage',61]].map(([k,d],i)=>{
+ const r=speeds[i]
  if(i===5&&s===56)return row(k,'Not reported')
- return '<div class="fan item"><div>'+k+(stall?tag(' · Stalled','bad'):i===1&&is(28,29)?tag(s===28?' · Auto':' · Unknown','warn'):'')+'</div>'+bar(d)+'<span>'+d+'%</span><span>'+(stall?0:unknown?'—':r)+' rpm</span></div>'}).join(''),go(3,'Cooling'))}
+ return '<div class="fan item"><div>'+k+(r===0?tag(' · Stalled','bad'):i===1&&is(28,29)?tag(s===28?' · Auto':' · Unknown','warn'):'')+'</div>'+bar(d)+'<span>'+d+'%</span><span>'+(r??'—')+' rpm</span></div>'}).join(''),go(3,'Cooling'))
+}
 function host(){return panel('System',s===31?'Host reporting unavailable':row('CPU · 32 logical',s===54?'—':'0.7%')+row('Memory','40.1 / 62.7 GiB')+bar(64)+row('Load · 1 min','0.22')+row('Uptime',s===54?'24 s':'15d 1h'),go(4,'System'))}
 function power(more=false){
  if(is(37,50))return panel('Power',cases[s][2])
@@ -192,12 +328,14 @@ function events(compact=false){
 }
 
 const designs=['Instrument panel','Swiss industrial','Nordic minimal','Braun inspired','Midnight','Terminal refined','Blueprint']
-let thermal=false,design=0,yaw=28,pitch=-15,zoom=1,cover=false,reverse4=false,reverse8=false,slot=4
+let thermal=false,design=7,yaw=28,pitch=-15,zoom=1,cover=true,reverse4=false,reverse8=false,slot=4
 designs.forEach((name,i)=>$('design').add(new Option('0'+(i+1)+' · '+name,i)))
-$('design').onchange=()=>{design=+$('design').value;document.body.dataset.d=design;document.body.className='';render()}
+$('design').add(new Option('Orion · Summary','7',true,true));document.body.dataset.d='7'
+$('design').add(new Option('Orion · Hardware','8'))
+$('design').onchange=()=>{guide=null;readingsFirst=$('design').value!=='8';design=Math.min(7,+$('design').value);document.body.dataset.d=design;document.body.className='';render();window.scrollTo(0,0)}
 function fault(i){return i===8&&is(16,17,18)||i===4&&is(7,20,22)||i===10&&s===52}
 function reading(i){return !drive(i)||i===4&&s===12?'—':drive(i)[2]+'°'}
-let gaming=true,closeup=''
+let closeup=''
 function inspectPart(key){
  closeup=key
  inside=!!key
@@ -209,25 +347,119 @@ function inspectPart(key){
  render()
 }
 let explode=false,inside=false,component=''
-function tray(i){
- const d=drive(i)
- return '<button data-slot="'+i+'" class="'+(slot===i?'active':'')+'"><small>'+(i<8?'8':'4')+' / '+(i%8+1)+'</small><br>'+tag(d?reading(i):'Empty',fault(i)?'bad':!d||is(3,4,5,59)||i===4&&s===12||i===8&&s===15?'muted':i===8?'warn':'ok')+'</button>'
+function baySelector(){
+ const order=bayOrder()
+ return '<select aria-label="Select a bay" onchange="chooseBay(+this.value)"><option disabled selected>Select a bay</option>'+
+  [...order.slice(8),...order.slice(0,8)].map(i=>'<option value="'+i+'">'+locationOf(i)+'</option>').join('')+'</select>'
+}
+let guide=null
+const stale=()=>is(3,4,5,59)
+const pins='<svg class="pins" aria-hidden="true"></svg>'
+function issue(i){
+ if(i===8)return s===19?'Missing':s===15?'No SMART':s===16?'SMART failed':s===17?'Test failed':s===18?'Pending sectors':'Reallocated'
+ if(i===4)return is(7,20,22)?'Degraded':s===12?'No reading':''
+ if(i===10&&s===52)return 'Unavailable'
+ return ''
+}
+function annotations(){
+ if(guide)return [{slot:guide.slot,text:locationOf(guide.slot)+' · '+['Target','Vacant','New disk'][guide.step],tone:'#9ae5ff'}]
+ if(closeup)return thermal&&closeup==='gpu'?[{point:[-54,70,-52],text:'GPU 40.8°C'}]:[]
+ if(inside){
+  if(!thermal)return []
+  const values=thermalValues()
+  const sensors=[
+   [/^(AMD|CPU cooler)/,[55,158,-90],'CPU',0],
+   [/^Gigabyte/,[-33,130,-48],'GPU',1],
+   [/^LSI/,[-123,65,-97],'HBA',2],
+   [/^64 GB/,[75,46,24],'DIMM max',5],
+   [/^ASRock/,[129,30,-153],'Board',4]
+  ]
+  const selected=component||(s===58?'LSI':'')
+  const sensor=sensors.find(([pattern])=>pattern.test(selected))
+  if(sensor){
+   const [,point,name,i]=sensor,value=values[i]
+   return [{point,text:name+' '+value+(value==='—'?'':'°C'),tone:value>=65?'#ff8a75':'#fff3d2'}]
+  }
+  const ata=selected.match(/ATA ([12])$/)
+  if(ata)return [{point:[-164,104,ata[1]==='1'?-72:39],text:'SSD '+ata[1]+' '+reading(11+Number(ata[1]))+'C'}]
+  return []
+ }
+ if(cover||slot>=12)return []
+ const warning=issue(slot),name=(slot<8?'8':'4')+'/'+(slot%8+1)+' '
+ if(warning)return [{slot,text:name+warning,tone:fault(slot)||!drive(slot)?'#ff897d':'#ffcb78'}]
+ return thermal&&drive(slot)?[{slot,text:name+reading(slot)}]:[]
+}
+function locate(i){
+ slot=i
+ inside=explode=cover=thermal=false
+ closeup=null
+ yaw=pitch=0;zoom=1
+ goto(9)
+}
+function issueActions(){
+ const issues=[4,8,10].filter(i=>issue(i))
+ return '<div class="issues">'+issues.map(i=>'<button class="'+(fault(i)?'bad':'warn')+'" onclick="locate('+i+')">Locate '+locationOf(i)+' · '+issue(i)+'</button>').join('')+'</div>'
+}
+function startGuide(){
+ if(stale()||!drive(slot)||slot>=12)return
+ guide={slot,id:drive(slot)[1],name:modelOf(drive(slot)),step:0,error:''}
+ locate(slot)
+}
+function chooseBay(i){
+ if(!guide){
+  slot=i
+  if(i>=12){
+   cabinetMode('inside','Samsung 870 EVO 500 GB - ATA '+(i-11))
+  }else if(inside||cover||closeup||explode)cabinetMode('bays')
+  else render()
+  return
+ }
+ if(guide.step!==0)return
+ if(drive(guide.slot)?.[1]!==guide.id){guide.error='Drive identity changed. Exit and reselect the drive.';render();return}
+ guide.error=i===guide.slot?'':'Different bay selected. Match the highlighted slot and the drive identity.'
+ if(!guide.error)guide.step=1
+ render()
+}
+function bayOrder(){return Array.from({length:12},(_,i)=>i<8?(reverse8?7-i:i):(reverse4?19-i:i))}
+function swapGuide(){
+ const {slot:i,step,id,name,error}=guide
+ const phase=['Identify the original drive','Original drive absent','Replacement detected'][step]
+ const copy=[
+  'Select the highlighted tray in the model or the bay list to simulate its removal. Check the physical label and full WWN on the host before any real work.',
+  'The same slot is now empty in this preview. The old disk’s history stays with its WWN.',
+  'This simulated replacement has a different identity. Its SMART result and pool membership are unknown. Verify both and check any rebuild on the host.'
+ ][step]
+ return '<section class="viewer guide"><div class="row"><h3>Swap rehearsal · '+(step+1)+' / 3</h3><button onclick="locate(guide.slot)">Front</button><button onclick="guide=null;render()">Exit preview</button></div>'+
+ '<p>Simulation only. No hardware action or removal clearance.</p>'+
+ '<div class="stage" tabindex="0" role="group" aria-label="Front of chassis. Select the highlighted bay.">'+pins+'</div>'+
+ '<div class="inspect" role="status"><b>'+locationOf(i)+' · '+phase+'</b><p>'+name+' · original WWN …'+id+' · '+poolOf(i)+'</p>'+
+ (step===2?'<b>New identity · DEMO-01</b>':'')+'<p>'+copy+'</p>'+tag(error,'bad')+'</div>'+
+ (step===0?baySelector():
+ '<button onclick="guide.step='+(step===1?2:0)+';render()">'+(step===1?'Simulate new drive':'Restart rehearsal')+'</button>')+'</section>'
+}
+function toggleTemps(){
+ thermal=!thermal
+ if(thermal&&!closeup){
+  inside=cover||inside
+  if(inside&&!component)component=s===58?'LSI SAS3008 IT mode':'AMD Ryzen 9 5950X'
+  cover=explode=false
+  yaw=inside?20:0;pitch=inside?-57:0;zoom=inside?.94:1
+ }
+ render()
 }
 function viewer(){
- const left=[8,9,10,11],right=[0,1,2,3,4,5,6,7]
- if(reverse4)left.reverse()
- if(reverse8)right.reverse()
+ if(guide)return swapGuide()
  const d=drive(slot),empty=slot===8&&s===19?'No longer reported':'Empty'
  const status=!d?empty:fault(slot)?slot===8?smart(slot):tag(slot===10?'Unavailable':'Degraded','bad'):slot===4&&s===12?'No temperature':slot===9&&s===22?'Spare in use':slot===8?smart(slot):'SMART passed'
- const overlay=thermal?'<div class="overlay"><b>CPU　41°</b><b>GPU　41°</b><b>HBA　'+(s===30?'—':s===58?'72°':'53°')+'</b><span>LSI cooling　'+(s===57?'—':is(7,26)?'<strong>STALLED</strong>':'2710 rpm')+'</span><span>Drive cage　'+(is(27,56,57)?'—':'1134 rpm')+'</span></div>':''
+ const overlay=pins
 
- return '<section class="viewer '+(closeup?'isolated':'')+'"><div class="row"><h3>Jonsbo N5　<small>3D status</small></h3><div class="buttons"><button onclick="closeup=null;cover=!cover;explode=false;inside=false;render()">'+(cover?'Show bays':'Fit grille')+'</button><button onclick="closeup=null;explode=!explode;inside=false;cover=false;yaw=32;pitch=-16;render()">'+(explode?'Reassemble':'Explode')+'</button><button onclick="closeup=null;inside=!inside;explode=false;cover=false;component=null;yaw=inside?18:28;pitch=inside?-62:-15;render()">'+(inside?'Close case':'Inside')+'</button><button onclick="closeup=null;inside=false;pose(0,0)">Front</button><button onclick="closeup=null;inside=false;pose(28,-15)">3/4</button><button onclick="closeup=null;inside=false;pose(180,-10)">Rear</button></div></div>'+
- '<div class="row"><div class="buttons">'+['gpu','psu','io',''].map((k,i)=>'<button data-inspect="'+k+'" aria-pressed="'+(closeup===k)+'">'+['GPU','PSU','Rear I/O','Whole case'][i]+'</button>').join('')+'</div><select aria-label="Gigabyte RTX 3060 reference" onchange="gaming=this.selectedIndex===1;component=null;render()"><option>Eagle OC 2X · comparison</option><option '+(gaming?'selected':'')+'>Gaming OC 3X · installed</option></select></div>'+
- '<div class="stage" tabindex="0" role="group" aria-label="N5 chassis. Drag or use arrow keys to rotate. Select a bay for status.">'+overlay+'</div>'+
- '<div class="row"><button class="link" onclick="thermal=!thermal;render()">'+(thermal?'Hide cooling':'Show cooling')+'</button><small>Drag to orbit · Select '+(inside?'a component':'a tray')+' to inspect</small><div class="buttons"><button aria-label="Zoom out" onclick="magnify(-.12)">−</button><button aria-label="Zoom in" onclick="magnify(.12)">+</button></div></div>'+
- (inside?'<div class="inspect"><b>'+ (component||'Select a component in the model')+'</b>'+row('ASRock B550 Pro4','Ryzen 9 5950X')+row('Memory','2 × 32 GB ECC')+row('GPU','Gigabyte RTX 3060 '+(gaming?'Gaming OC':'Eagle OC'))+row('Cooling','Noctua')+row('PSU','Corsair ATX')+row('LSI SAS3008','IT mode · ABS fan mount')+row('Mirror','2 × Samsung 870 EVO 500 GB')+'<small>Orion uses the three-fan Gaming OC. Fan series, PSU model and mounting details are approximate.</small></div>':'')+
- '<div class="traylist">'+[...left,...right].map(tray).join('')+'</div>'+
- '<div class="inspect"><div class="row"><b>'+locationOf(slot)+'　'+(d?poolOf(slot)+' · '+reading(slot):'')+'</b><span>'+status+'</span></div>'+(d?'<div class="row"><small>'+modelOf(d)+' · …'+d[1]+'　·　'+(slot===8&&s===15?'No SMART':d[3].toLocaleString('en-US')+' h')+'</small>'+goDrive(slot)+'</div>':'')+'</div>'+
+ return '<section class="viewer '+(closeup?'isolated':'')+'"><div class="row"><h3>Jonsbo N5　<small>3D status</small></h3><div class="buttons"><button onclick="closeup=null;cover=!cover;explode=false;inside=false;render()">'+(cover?'Show bays':'Fit grille')+'</button><button onclick="closeup=null;explode=!explode;inside=false;cover=false;yaw=32;pitch=-16;render()">'+(explode?'Reassemble':'Explode')+'</button><button onclick="closeup=null;inside=!inside;thermal=inside;explode=false;cover=false;component=null;yaw=inside?18:28;pitch=inside?-62:-15;render()">'+(inside?'Close case':'Inside')+'</button><button onclick="closeup=null;inside=false;pose(0,0)">Front</button><button onclick="closeup=null;inside=false;pose(28,-15)">3/4</button><button onclick="closeup=null;inside=false;pose(180,-10)">Rear</button></div></div>'+
+ '<div class="row"><div class="buttons">'+['gpu','psu','io',''].map((k,i)=>'<button data-inspect="'+k+'" aria-pressed="'+(closeup===k)+'">'+['GPU','PSU','Rear I/O','Whole case'][i]+'</button>').join('')+'</div></div>'+
+ issueActions()+'<div class="stage" tabindex="0" role="group" aria-label="N5 chassis. Drag or use arrow keys to rotate. Select a bay for status.">'+overlay+'</div>'+
+ '<div class="row">'+fanControl()+'<button class="link" onclick="toggleTemps()">'+(thermal?'Hide temperatures':'Temperatures')+'</button><small>Drag to orbit · Select '+(inside?'a component':'a tray')+' to inspect</small><div class="buttons"><button aria-label="Zoom out" onclick="magnify(-.12)">−</button><button aria-label="Zoom in" onclick="magnify(.12)">+</button></div></div>'+
+ (!closeup&&slot<12&&d&&!stale()?'<button onclick="startGuide()">Preview swap · '+locationOf(slot)+'</button>':'')+'<small> 1× captured RPM · GPU 1,050 and PSU 800 RPM are estimates</small>'+
+ (inside?'<div class="inspect"><b>'+ (component||'Select a component in the model')+'</b>'+row('ASRock B550 Pro4','Ryzen 9 5950X')+row('Memory','2 × 32 GB ECC')+row('GPU','Gigabyte RTX 3060 Gaming OC')+row('Cooling','Noctua')+row('PSU','Corsair ATX')+row('LSI SAS3008','IT mode · ABS fan mount')+row('Mirror','2 × Samsung 870 EVO 500 GB')+'<small>Orion uses the three-fan Gaming OC. Fan series, PSU model and mounting details are approximate.</small></div>':'')+
+ '<div class="inspect driveDetails"><div class="row"><b>'+locationOf(slot)+'　'+(d?poolOf(slot)+' · '+reading(slot):'')+'</b><span>'+status+'</span></div>'+(d?'<div class="row"><small>'+modelOf(d)+' · …'+d[1]+'　·　'+(slot===8&&s===15?'No SMART':d[3].toLocaleString('en-US')+' h')+'</small>'+goDrive(slot)+'</div>':'')+'</div>'+
  '<div class="row"><small>rpool mirror · outside the front cages</small><div class="buttons">'+[12,13].map(i=>'<button data-slot="'+i+'">ATA '+(i-11)+' · '+reading(i)+'</button>').join('')+'</div></div>'+
  '<details><summary>Orion slot order · adjust orientation</summary><label><input type="checkbox" id="rev4" '+(reverse4?'checked':'')+'> Reverse 4-bay</label><label><input type="checkbox" id="rev8" '+(reverse8?'checked':'')+'> Reverse 8-bay</label><p>Orion defaults: 8-bay left to right, 4-bay top to bottom. Tray markers indicate simulated faults, SMART cautions or unavailable readings. The chassis fans are illustrative. Green marks available drives, amber a SMART caution, red a fault and grey unavailable data.</p></details></section>'
 }
@@ -235,12 +467,15 @@ function goDrive(i){return '<button class="link" onclick="pick('+i+')">Disk deta
 function pose(a,b){
  yaw=a;pitch=Math.max(-88,Math.min(25,b))
  const el=document.querySelector('.stage');if(!el)return
- const order=Array.from({length:12},(_,i)=>i<8?(reverse8?7-i:i):(reverse4?19-i:i))
+ const order=bayOrder()
  const trays=order.map((_,i)=>drive(i)?{color:fault(i)?0xff4326:is(3,4,5,59)||i===4&&s===12||i===8&&s===15?0x808080:i===8?0xff9e22:0x68ffc3}:null)
- try{window.updateN5(el,{yaw,pitch,zoom,selected:slot,gaming,focus:closeup,cover,explode,inside,order,trays})}
- catch(err){console.error(err);el.textContent='3D rendering unavailable. Use the bay selector below.'}
+ for(const i of order)if(trays[i]&&issue(i))trays[i].highlight=fault(i)?0x921806:0x683600
+ if(guide)trays[guide.slot]=guide.step===1?null:{color:0x88eaff,highlight:0x126789}
+ try{window.updateN5(el,{markers:annotations(),guide:!!guide,yaw,pitch,zoom,rpm:fanSpeeds(),paused:fanPaused||stale(),selected:slot,focus:closeup,cover,explode,inside,order,trays})}
+ catch(err){console.error(err);el.innerHTML='3D rendering unavailable. '+(guide?'':baySelector())}
 }
 function magnify(v){zoom=Math.min(1.55,Math.max(.7,zoom+v));pose(yaw,pitch)}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>render())
 function bindViewer(){
  const el=document.querySelector('.stage');if(!el)return
  pose(yaw,pitch)
@@ -250,11 +485,57 @@ function bindViewer(){
  el.onpointerup=el.onpointercancel=()=>start=null
  el.onpointerleave=()=>{if(!moved)start=null}
  el.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pose(yaw+(e.key==='ArrowRight'?12:e.key==='ArrowLeft'?-12:0),pitch+(e.key==='ArrowUp'?-6:e.key==='ArrowDown'?6:0))}}
- el.onclick=e=>{if(moved&&e.detail){e.stopPropagation();moved=false;return}if(!cover&&window.pickN5&&el.querySelector('canvas')){const i=window.pickN5(e);if(typeof i==='string'){component=i;render()}else if(i!=null){slot=i;render()}}}
- for(const n of [4,8])$('rev'+n).onchange=e=>{if(n===4)reverse4=e.target.checked;else reverse8=e.target.checked;render();document.querySelector('.viewer details').open=true}
+ el.onclick=e=>{if(moved&&e.detail){e.stopPropagation();moved=false;return}if(!cover&&window.pickN5&&el.querySelector('canvas')){const i=window.pickN5(e);if(typeof i==='string'){component=component===i?null:i;if(design===7&&page===0)page=9;render()}else if(i!=null){if(design===7&&page===0)page=9;chooseBay(i)}}}
+ for(const n of [4,8])if($('rev'+n))$('rev'+n).onchange=e=>{if(n===4)reverse4=e.target.checked;else reverse8=e.target.checked;render();document.querySelector('.viewer details').open=true}
 }
 window.addEventListener('resize',()=>pose(yaw,pitch))
+let showFans=false,readingsFirst=true
+function overviewMeters(){
+ const sensor=['CPU','GPU','HBA','Hottest drive','Board','Hottest DIMM']
+ const hardware=['Ryzen 9 5950X','RTX 3060','LSI SAS3008',s===12?'8-bay · 03':'8-bay · 05','B550 Pro4','ECC memory']
+ const values=thermalValues()
+ const tiles=sensor.map((label,i)=>{
+  const chart=is(8,9)?'<small>No history</small>':'<svg aria-hidden="true" viewBox="0 0 500 100" preserveAspectRatio="none">'+plot(i).replace(colors[i],'var(--ink)')+'</svg>'
+  const action=i===3?'pick('+(s===12?2:4)+')':'zone='+i+';goto(3)'
+  return '<button onclick="'+action+'"><b>'+label+'</b><output>'+values[i]+'<em>°C</em></output><small>'+hardware[i]+'</small>'+chart+'</button>'
+ }).join('')
+ return '<div class="meters">'+tiles+'</div>'
+}
+function driveOverview(count){
+ const hot=s===12?2:4
+ return panel('Drives',row('Reporting',count+' / 13')+row('Warmest',goDriveLabel(hot))+row('scratch',s===19?'Missing':smart(8))+row('Available spares',is(24,25,55)?'—':is(13,22,52)?1:2),go(1,'Drives'))
+}
+function goDriveLabel(i){
+ return '<button class="link" onclick="pick('+i+')">'+locationOf(i)+' · '+reading(i)+'C</button>'
+}
+function thermalValues(){return [41,40.8,s===30?'—':s===58?72:53,s===12?35:36,31,32.5]}
+function cabinetMode(mode,selection=null){
+ thermal=mode==='inside'||mode==='bays'
+ inside=mode==='inside'
+ cover=mode==='closed'
+ explode=mode==='explode'
+ closeup=''
+ component=selection
+ zoom=1
+ yaw=inside?18:28
+ pitch=inside?-54:-15
+ render()
+}
+function register(){
+ const tab=(label,on)=>'<button aria-pressed="'+(showFans===on)+'" onclick="showFans='+on+';render()">'+label+'</button>'
+ const title='<div class="row"><div>'+tab('Temperatures',false)+tab('Fans',true)+'</div><small>'+(showFans?'Duty / speed':is(8,9)?'Snapshot':s===10?'19:22–19:52 UTC':'Last hour')+'</small></div>'
+ const sensor=['Processor','Graphics','SAS controller','Hottest disk','Motherboard','Memory']
+ const hardware=['Ryzen 9 5950X','RTX 3060 Gaming OC','LSI SAS3008',s===12?'8-bay · 03':'8-bay · 05','ASRock B550 Pro4','Hottest ECC module']
+ const temps=thermalValues()
+ const readings=sensor.map((name,i)=>{
+  const trace=is(8,9)?'<small>No trend</small>':'<svg aria-hidden="true" viewBox="0 0 500 100" preserveAspectRatio="none">'+plot(i).replace(colors[i],'currentColor')+'</svg>'
+  return '<div class="reading"><div><b>'+name+'</b><small>'+hardware[i]+'</small></div>'+trace+'<output>'+temps[i]+'<span>°C</span></output></div>'
+ }).join('')
+ return '<div class="register">'+title+(showFans?fans(true):readings)+'</div>'
+}
+/* study pages */
 function dashboard(){
+ if(design===7)return overviewStudy()
  const pair=(a,b)=>'<div class="layout">'+a+b+'</div>',stack=(...v)=>'<div class="stack">'+v.join('')+'</div>'
  const v=viewer(),system=host(),z=pools(),u=s===50?'':power(),f=fans(),t=temps(),h=history(),e=events(true)
  const deck=(...items)=>'<div class="summary">'+items.join('')+'</div>'
@@ -272,6 +553,7 @@ function dashboard(){
 }
 
 function arrange(body){
+ if(design===7)return body
  if(!page)return body
  const focus=[null,['Front cage occupancy',Array.from({length:12},(_,i)=>drive(i)).filter(Boolean).length+' / 12'],['Pool status',is(24,25,55)?'—':is(20,7,22)?'Degraded':s===23?'Errors':'3 pools'],['HBA',s===30?'—':s===58?'72 °C':'53 °C'],['RAM',s===31?'—':'40.1 GiB'],['UPS charge',is(37,50)?'—':is(7,33)?'74%':is(34,35,59)?'25%':s===41?'88%':'100%'],['Temperature history','7 days'],['Event log','UTC'],[locationOf(selected),reading(selected)]][page]
  const head='<div class="headline">'+focus[1]+'</div><p>'+focus[0]+'</p>'
@@ -285,16 +567,28 @@ function arrange(body){
 }
 function render(){
  const [label,target,message,color]=cases[s]
- $('nav').innerHTML=pages.slice(0,8).map((k,i)=>'<button '+(i===(page===8?1:page)?'aria-current="page"':'')+' onclick="goto('+i+')">'+k+'</button>').join('')+'<button '+(page===9?'aria-current="page"':'')+' onclick="goto(9)">N5 · 3D</button>'
+ document.body.dataset.layout=design===7&&!readingsFirst?'hardware':'summary'
+ if(design===7)$('design').value=readingsFirst?'7':'8'
+ $('view').classList.toggle('overview',page===0)
+ $('nav').innerHTML='<span id="mast"><i></i>vigil</span>'+pages.slice(0,8).map((k,i)=>'<button '+(i===(page===8?1:page)?'aria-current="page"':'')+' onclick="goto('+i+')">'+(design===7&&i===0?'Overview':k)+'</button>').join('')+'<button '+(page===9?'aria-current="page"':'')+' onclick="goto(9)">N5 · 3D</button>'
  $('verdict').innerHTML=s?tag('Simulation · '+label,color):tag('✓ No active alerts')+'　<small>19 sensors · 6 fans</small>'
  $('notice').innerHTML=s?'<aside class="'+color+'">'+message+'　'+(page!==target?go(target,'View scenario'):'')+'</aside>':''
- const content=[dashboard,drives,storage,()=>temps()+grid(history(),fans()),()=>grid(host(),panel('Host resources',s===31?'Unavailable':row('ZFS ARC','20.0 GiB')+row('Cached','15.5 GiB')+row('I/O stall',s===54?'—':s===32?'38%':'3.86%')+row('CPU I/O wait',s===54?'—':'0.16%'))),()=>grid(power(true),protection()),insights,()=>events(),detail]
- $('view').innerHTML='<div class="row"><h2>'+(pages[page]||'Chassis')+'</h2><small>'+(page===6?'7-day capture':page===7?'Latest three captured records':s===10?'Historical · 19:22–19:52 UTC':'Snapshot · 20:22 UTC')+'</small></div><div class="full">'+(is(1,2)?panel('Waiting for data',message):(page===9?viewer():arrange(content[page]())))+'</div>';bindViewer()
+ const content=design===7?[dashboard,inventoryDrives,inventoryStorage,coolingStudy,inventorySystem,historyPower,historyInsights,historyEvents,inventoryDetail]:[dashboard,drives,storage,()=>temps()+grid(history(),fans()),()=>grid(host(),panel('Host resources',s===31?'Unavailable':row('ZFS ARC','20.0 GiB')+row('Cached','15.5 GiB')+row('I/O stall',s===54?'—':s===32?'38%':'3.86%')+row('CPU I/O wait',s===54?'—':'0.16%'))),()=>grid(power(true),protection()),insights,()=>events(),detail]
+ $('view').innerHTML='<div class="row"><h2>'+(pages[page]||'Chassis')+'</h2><small>'+(page===6?(design===7?analysisPeriod+' capture':'7-day capture'):page===7?'Latest three captured records':s===10?'Historical · 19:22–19:52 UTC':'Snapshot · 20:22 UTC')+'</small></div><div class="full">'+(is(1,2)?panel('Waiting for data',message):(page===9?(design===7?modelDesk():viewer()):arrange(content[page]())))+'</div>';bindViewer()
 }
-scenario.onchange=()=>{s=+scenario.value;selected=8;thermal=is(6,7,26,27,28,29,30,56,57,58);slot=is(13,14,22)?9:is(15,16,17,18,19,53)?8:s===52?10:4;filter=s===46?'Critical':'All';byDrive=false;goto(page===9||page===0? page:cases[s][1])}
+scenario.onchange=()=>{guide=null;s=+scenario.value;showFans=is(6,7,26,27,28,29,56,57);selected=8;thermal=is(6,7,26,27,28,29,30,56,57,58);slot=is(13,14,22)?9:is(15,16,17,18,19,53)?8:s===52?10:4;filter=s===46?'Critical':'All';byDrive=false;goto(page===9||page===0? page:cases[s][1])}
 $('reset').onclick=()=>{scenario.value='0';scenario.onchange()}
-$('theme').onclick=()=>document.body.className=document.body.className?'':([1,2,3].includes(design)?'dark':'light')
-$('view').onclick=e=>{if(e.target.dataset.inspect!=null){inspectPart(e.target.dataset.inspect);return}let b=e.target.closest('[data-slot]');if(b){slot=+b.dataset.slot;render();document.querySelector('[data-slot="'+slot+'"]')?.focus({preventScroll:true});return}if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}}
-if(location.hash==='#n5')page=9
+$('theme').onclick=()=>document.body.className=document.body.className?'':([1,2,3,7].includes(design)?'dark':'light')
+$('view').onclick=e=>{if(e.target.hasAttribute('data-motion')){
+ fanPaused=!fanPaused
+ e.target.textContent=fanPaused?'Play fans':'Pause fans'
+ pose(yaw,pitch)
+ return
+}if(e.target.dataset.inspect!=null){inspectPart(e.target.dataset.inspect);return}let b=e.target.closest('[data-slot]');if(b){chooseBay(+b.dataset.slot);document.querySelector('[data-slot="'+slot+'"]')?.focus({preventScroll:true});return}if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}}
+if(location.hash.startsWith('#hardware'))readingsFirst=false
+const entry=location.hash.slice(1).split('/').pop()
+const initial=pages.findIndex(p=>p.toLowerCase()===entry)
+if(initial>=0)page=initial
+if(location.hash==='#n5'){page=9;cover=false}
 render()
 </script></html>
